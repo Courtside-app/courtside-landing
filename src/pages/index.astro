@@ -2,19 +2,140 @@
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { demoUrl, waitlistHref } from '../lib/contacto';
+
+/* Grilla de ejemplo de la portada: la noche de Las Tipas Pádel (el club de la
+   demo). `null` = turno libre. `tipo`: reserva, fijo, clase, app (pedido de la
+   App del club ya confirmado) o pedido (por confirmar). */
+type Celda = { nombre: string; tipo: 'reserva' | 'fijo' | 'clase' | 'app' | 'pedido' } | null;
+const canchas = ['Cancha 1', 'Cancha 2', 'Cancha 3', 'Cancha 4', 'Cancha 5'];
+const noche: { hora: string; hasta: string; celdas: Celda[] }[] = [
+  { hora: '17:00', hasta: '18:30', celdas: [
+    { nombre: 'Profe Nico', tipo: 'clase' }, { nombre: 'Martín G.', tipo: 'reserva' },
+    { nombre: 'Sofi R.', tipo: 'fijo' }, { nombre: 'Lucas P.', tipo: 'reserva' }, null,
+  ] },
+  { hora: '18:30', hasta: '20:00', celdas: [
+    { nombre: 'Caro M.', tipo: 'fijo' }, { nombre: 'Juan I.', tipo: 'reserva' },
+    { nombre: 'Agus F.', tipo: 'app' }, { nombre: 'Profe Vale', tipo: 'clase' }, { nombre: 'Pato V.', tipo: 'reserva' },
+  ] },
+  { hora: '20:00', hasta: '21:30', celdas: [
+    { nombre: 'Nico B.', tipo: 'fijo' }, { nombre: 'Tomi A.', tipo: 'pedido' },
+    { nombre: 'Meli S.', tipo: 'reserva' }, { nombre: 'Fede L.', tipo: 'reserva' }, { nombre: 'Lu D.', tipo: 'fijo' },
+  ] },
+  { hora: '21:30', hasta: '23:00', celdas: [
+    { nombre: 'Flor C.', tipo: 'reserva' }, { nombre: 'Seba K.', tipo: 'fijo' },
+    { nombre: 'Juli N.', tipo: 'app' }, { nombre: 'Rocío H.', tipo: 'reserva' }, { nombre: 'Gonza E.', tipo: 'pedido' },
+  ] },
+  { hora: '23:00', hasta: '00:30', celdas: [
+    { nombre: 'Mica Z.', tipo: 'reserva' }, { nombre: 'Santi O.', tipo: 'reserva' },
+    null, { nombre: 'Dani Q.', tipo: 'fijo' }, { nombre: 'Ramiro T.', tipo: 'reserva' },
+  ] },
+];
+const estado: Record<string, string> = {
+  reserva: 'Confirmada',
+  fijo: 'Turno fijo',
+  clase: 'Clase',
+  app: 'Confirmada',
+  pedido: 'Por confirmar',
+};
 ---
 
 <Base
-  title="RaketSense — Inteligencia de negocio para clubes de tenis y pádel"
-  description="RaketSense: inteligencia de negocio para clubes de tenis y pádel. Toda la gestión del club en un solo lugar —reservas, caja, socios, profesores, academia y torneos— y un panel que te dice cómo va el club."
-  ogDescription="Gestión integral e inteligencia de negocio para quien administra el club. Cada mañana, una lectura de cómo viene el mes y qué hay que resolver."
+  title="RaketSense — Gestión integral para clubes de tenis y pádel"
+  description="RaketSense: gestión integral para clubes de tenis y pádel. Reservas, caja, socios, profes, academia y torneos en un solo lugar, y tus clientes reservan desde el celular con un QR."
+  ogDescription="Todo tu club en un solo lugar: reservas, caja, socios, profes y torneos. Tus clientes reservan desde el celular con la App del club, y cada mañana el panel te dice cómo viene el mes."
 >
   <style>
-    /* Panel de ejemplo, montado sobre el borde de la portada. */
+    /* Portada: la grilla de Reservas de un club de ejemplo, montada sobre el
+       borde de la foto, con el celular de la App del club al costado. */
     .panel-sobre { margin-top: -7.5rem; position: relative; z-index: 2; padding-bottom: 1rem; }
+    .hero { padding-top: 4.75rem; }
+    .escena { position: relative; }
+    .reservas {
+      border: 1px solid var(--border); border-radius: 7px; background: var(--surface); overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+    .res-barra {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap;
+      padding: 0.65rem 1rem; border-bottom: 1px solid var(--hair); font-size: 0.8rem; color: var(--muted);
+    }
+    .res-barra b { font-family: var(--font-titulo); font-size: 1.15rem; text-transform: uppercase; color: var(--ink); font-weight: 700; letter-spacing: 0.01em; margin-right: 0.2rem; }
+    .res-fecha { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .res-fecha span { border: 1px solid var(--border); border-radius: 5px; padding: 0.1rem 0.45rem; color: var(--ink2); }
+    .res-linea {
+      display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--hair); font-size: 0.85rem; color: var(--ink2); background: var(--bg);
+    }
+    .res-linea b { color: var(--ink); font-weight: 600; }
+    .res-linea .sube { color: var(--pos); font-weight: 600; }
+    .res-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+    .res-grilla { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; font-size: 0.75rem; }
+    .res-grilla th, .res-grilla td { box-shadow: inset 0 -1px 0 var(--hair), inset -1px 0 0 var(--hair); }
+    .res-grilla thead th { padding: 0.5rem 0.55rem; text-align: left; font-weight: 600; color: var(--ink); font-size: 0.78rem; }
+    .res-grilla thead th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.68rem; }
+    .res-grilla .col-hora { width: 62px; }
+    .res-grilla tbody th { padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; font-weight: 600; color: var(--ink); }
+    .res-grilla tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.68rem; }
+    .res-grilla td { height: 62px; padding: 3px; vertical-align: top; }
+    .bloque {
+      height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+      padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-left: 4px solid var(--superficie, var(--cancha-padel));
+      border-radius: 5px; background: color-mix(in srgb, var(--superficie, var(--cancha-padel)) 16%, var(--surface2));
+      color: var(--ink2); line-height: 1.2; overflow: hidden;
+    }
+    .bloque b { font-size: 0.8rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bloque span { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; white-space: nowrap; }
+    .bloque small { font-size: 0.66rem; color: var(--muted); padding-left: 12px; white-space: nowrap; }
+    .punto { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--pos); }
+    .es-fijo .punto { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pos); }
+    .es-clase .punto { background: var(--ink2); }
+    .es-pedido { border: 1px dashed var(--accent); border-left: 4px dashed var(--accent); background: var(--accent-soft); }
+    .es-pedido span { color: var(--accent-ink); font-weight: 600; }
+    .es-pedido .punto { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); border-radius: 1px; transform: rotate(45deg); }
+    .libre {
+      height: 100%; display: grid; place-items: center; border-radius: 5px; background: var(--bg);
+      color: var(--muted); font-size: 0.72rem;
+    }
+
+    /* El celular de la App del club. En la portada va al costado de la grilla
+       (sólo en pantallas anchas); en su sección, más grande. */
+    .celu {
+      width: min(300px, 100%); margin-inline: auto; border: 1px solid var(--border); border-radius: 28px;
+      background: var(--surface); padding: 12px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+    .celu-pantalla { border-radius: 18px; background: var(--bg); border: 1px solid var(--hair); overflow: hidden; }
+    .celu-cabeza { padding: 0.9rem 1rem 0.6rem; }
+    .celu-cabeza small { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .celu-cabeza b { font-family: var(--font-titulo); font-size: 1.45rem; text-transform: uppercase; line-height: 1.05; }
+    .dias { display: flex; gap: 5px; padding: 0 1rem 0.7rem; border-bottom: 1px solid var(--hair); }
+    .dias span { flex: 1; text-align: center; font-size: 0.7rem; padding: 0.3rem 0; border: 1px solid var(--hair); border-radius: 5px; color: var(--ink2); white-space: nowrap; }
+    .dias .hoy { border-color: var(--ink2); color: var(--ink); font-weight: 600; }
+    .mini { display: grid; grid-template-columns: 2.6rem repeat(3, 1fr); gap: 4px; padding: 0.7rem 1rem; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+    .mini > span { display: grid; place-items: center; min-height: 30px; border-radius: 5px; }
+    .mini .c { min-height: 0; color: var(--muted); font-weight: 600; }
+    .mini .h { place-items: center start; color: var(--ink); font-weight: 600; }
+    .mini .ocu { background: var(--surface2); color: var(--muted); }
+    .mini .lib { border: 1px solid var(--border); color: var(--ink); }
+    .mini .sel { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+    .celu-boton { margin: 0.1rem 1rem 0.9rem; text-align: center; font-weight: 600; font-size: 0.85rem; padding: 0.6rem; border-radius: 6px; background: var(--accent); color: var(--sobre-accent); }
+    .pedido { margin: 0 1rem 1rem; padding: 0.65rem 0.75rem; border: 1px dashed var(--border); border-radius: 6px; font-size: 0.8rem; color: var(--ink2); }
+    .pedido b { display: block; color: var(--ink); font-size: 0.85rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .celu-hero { display: none; }
+    @media (min-width: 1000px) {
+      .escena .reservas { margin-right: 222px; }
+      .celu-hero {
+        display: block; position: absolute; right: 0; top: -3rem; width: 232px; margin: 0;
+        border-radius: 26px; padding: 10px;
+      }
+      .celu-hero .celu-cabeza b { font-size: 1.2rem; }
+      .celu-hero .mini { grid-template-columns: 2.4rem repeat(3, 1fr); padding-inline: 0.75rem; }
+      .celu-hero .dias { padding-inline: 0.75rem; }
+    }
+
+    /* Panel de ejemplo (Inteligencia): la lectura del día, en texto real. */
     .verdict {
-      border: 1px solid var(--border); border-radius: 9px; background: var(--surface); overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border); border-radius: 7px; background: var(--surface); overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); margin-top: 2rem;
     }
     .verdict-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -32,16 +153,18 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
     .kpi .k { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .kpi .v { font-family: var(--font-titulo); font-size: 2rem; font-weight: 700; letter-spacing: 0; line-height: 1.05; margin-top: 0.2rem; }
     .kpi .d { font-size: 0.75rem; color: var(--muted); }
-    .kpi .neg { color: var(--neg); font-weight: 600; }
+    .kpi .pos { color: var(--pos); font-weight: 600; }
     .todo { border-top: 1px solid var(--hair); }
     .todo-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--hair); font-size: 0.9rem; }
     .todo-row:last-child { border-bottom: 0; }
     .todo-row small { display: block; color: var(--muted); font-size: 0.8rem; }
     .todo-row .act { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+    .preguntas-intro { margin-top: 3rem; }
     @media (max-width: 640px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
       .kpi:nth-child(2) { border-right: 0; }
       .kpi:nth-child(-n + 2) { border-bottom: 1px solid var(--hair); }
+      .todo-row { flex-direction: column; gap: 0.3rem; }
     }
 
     /* El club entero: tres tarjetas con foto. */
@@ -56,7 +179,7 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
     .vida-texto span { font-size: 0.9rem; color: var(--ink2); }
     @media (max-width: 760px) { .vida { grid-template-columns: 1fr; } }
 
-    .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-top: 2rem; }
+    .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-top: 1.5rem; }
     @media (max-width: 900px) { .questions { grid-template-columns: repeat(2, 1fr); } }
     .q { border-left: 2px solid var(--accent); padding-left: 1rem; }
     .q b { display: block; font-size: 1.05rem; letter-spacing: -0.01em; }
@@ -102,25 +225,9 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
     .price-card .btn { margin-top: auto; align-self: flex-start; }
     @media (max-width: 760px) { .price { grid-template-columns: 1fr; } .price-card p { min-height: 0; } }
 
-    /* App de clientes: texto + un celular dibujado en HTML (no captura), como el Panel de la portada. */
+    /* App del club: texto + el celular dibujado en HTML (no captura), como la grilla de la portada. */
     .app-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
     .app-grid .lista { margin-top: 1.5rem; }
-    .celu {
-      width: min(300px, 100%); margin-inline: auto; border: 1px solid var(--border); border-radius: 28px;
-      background: var(--surface); padding: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-    }
-    .celu-pantalla { border-radius: 18px; background: var(--bg); border: 1px solid var(--hair); overflow: hidden; }
-    .celu-cabeza { padding: 0.9rem 1rem 0.7rem; border-bottom: 1px solid var(--hair); }
-    .celu-cabeza small { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .celu-cabeza b { font-family: var(--font-titulo); font-size: 1.45rem; text-transform: uppercase; line-height: 1.05; }
-    .turnos { display: grid; gap: 6px; padding: 0.8rem 1rem; }
-    .turno { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.85rem; padding: 0.55rem 0.7rem; border: 1px solid var(--hair); border-radius: 6px; color: var(--ink2); font-variant-numeric: tabular-nums; }
-    .turno b { color: var(--ink); font-weight: 600; }
-    .turno.elegido { border-color: var(--accent); background: var(--accent-soft); }
-    .turno.ocupado { opacity: 0.45; }
-    .celu-boton { margin: 0.2rem 1rem 0.9rem; text-align: center; font-weight: 600; font-size: 0.9rem; padding: 0.6rem; border-radius: 6px; background: var(--accent); color: var(--sobre-accent); }
-    .pedido { margin: 0 1rem 1rem; padding: 0.65rem 0.75rem; border: 1px dashed var(--border); border-radius: 6px; font-size: 0.8rem; color: var(--ink2); }
-    .pedido b { display: block; color: var(--ink); font-size: 0.85rem; }
     @media (max-width: 860px) { .app-grid { grid-template-columns: 1fr; gap: 2rem; } }
   </style>
 
@@ -129,12 +236,11 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
     <div class="hero-media"><Foto nombre="portada" alt="Paletas y pelotas sobre una cancha de pádel azul" prioridad /></div>
     <div class="wrap">
       <a href="/club-semilla" class="pill"><b>Próximo lanzamiento</b> Programa Clubes Semilla abierto →</a>
-      <p class="eyebrow">Tenis · Pádel · Gestión con inteligencia artificial</p>
-      <h1>Inteligencia de negocio <span>para tu club.</span></h1>
+      <p class="eyebrow">Tenis · Pádel · Gestión integral</p>
+      <h1>Todo tu club <span>en un solo lugar.</span></h1>
       <p class="lead">
-        RaketSense reúne toda la gestión del club —reservas, caja, socios, profesores,
-        academia y torneos— y la convierte en inteligencia: cada mañana, una lectura
-        clara de cómo viene el mes y qué hay que resolver.
+        Gestión integral para clubes de tenis y pádel: reservas, caja, socios, profes y torneos.
+        Y tus clientes reservan desde el celular con un QR.
       </p>
       <div class="hero-actions">
         <a href={demoUrl} class="btn btn-primary btn-lg">Probá la demo</a>
@@ -144,38 +250,132 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
     </div>
   </header>
 
-  <!-- La pantalla que el dueño ve cada mañana, en texto real. -->
+  <!-- La grilla de Reservas de Las Tipas Pádel (el club de la demo), en texto
+       real; al costado, el celular de la App del club. -->
   <div class="wrap panel-sobre">
-    <div class="verdict aparece" id="panel" aria-label="Ejemplo del panel">
-      <div class="verdict-bar">
-        <span><b>Panel</b> · Parque Tenis Club</span>
-        <span>Septiembre · actualizado 08:10</span>
-      </div>
-      <div class="verdict-body">
-        <p class="eyebrow">Cómo va el club</p>
-        <h3>Septiembre viene 6% abajo, con la ocupación de los martes a la noche en 40%.</h3>
-        <p>Hay $ 1.240.000 jugados y sin cobrar. La academia sostiene el mes.</p>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><div class="k">Ingresos</div><div class="v">$ 13,6 M</div><div class="d neg">↓ 6% vs agosto</div></div>
-        <div class="kpi"><div class="k">Por cobrar</div><div class="v">$ 1,24 M</div><div class="d">reservas jugadas</div></div>
-        <div class="kpi"><div class="k">Ocupación</div><div class="v">36%</div><div class="d">sobre canchas activas</div></div>
-        <div class="kpi"><div class="k">Resultado</div><div class="v">$ 4,1 M</div><div class="d">margen 30%</div></div>
-      </div>
-      <div class="todo">
-        <div class="todo-row"><div>3 socios que dejaron de venir<small>Jugaban 2 veces por semana hasta julio.</small></div><span class="act">Ver quiénes →</span></div>
-        <div class="todo-row"><div>1 cierre de caja con diferencia<small>Faltante de $ 12.500 el 14/09.</small></div><span class="act">Ver cierre →</span></div>
-        <div class="todo-row"><div>2 grupos de academia con lugar<small>Sub-14 martes y jueves: quedan 4 cupos.</small></div><span class="act">Ver grupos →</span></div>
-      </div>
+    <div class="escena aparece">
+      <figure class="reservas" aria-label="Ejemplo de la grilla de reservas de Las Tipas Pádel, un club de ejemplo">
+        <div class="res-barra">
+          <span><b>Reservas</b> · Las Tipas Pádel</span>
+          <span class="res-fecha"><span>‹</span>Jue 26 nov · noche<span>›</span></span>
+        </div>
+        <p class="res-linea">
+          <span>Hoy <b>34 reservas</b></span>
+          <span><b>4 pedidos</b> desde la App del club</span>
+          <span>Noviembre <span class="sube">↑ 14%</span> vs octubre</span>
+        </p>
+        <div class="res-scroll">
+          <table class="res-grilla">
+            <thead>
+              <tr>
+                <th class="col-hora" scope="col">Hora</th>
+                {canchas.map((c) => <th scope="col">{c}<small>Pádel</small></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {noche.map((fila) => (
+                <tr>
+                  <th scope="row">{fila.hora}<small>a {fila.hasta}</small></th>
+                  {fila.celdas.map((celda) => (
+                    <td>
+                      {celda ? (
+                        <div class={`bloque es-${celda.tipo}`}>
+                          <b>{celda.nombre}</b>
+                          <span><i class="punto" aria-hidden="true"></i>{estado[celda.tipo]}</span>
+                          {(celda.tipo === 'app' || celda.tipo === 'pedido') && <small>App del club</small>}
+                        </div>
+                      ) : (
+                        <div class="libre">Libre</div>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </figure>
+      <figure class="celu celu-hero" aria-label="Ejemplo de la App del club en el celular">
+        <div class="celu-pantalla">
+          <div class="celu-cabeza"><small>App del club</small><b>Las Tipas Pádel</b></div>
+          <div class="dias"><span>Hoy</span><span class="hoy">Vie 27</span><span>Sáb 28</span></div>
+          <div class="mini">
+            <span class="c"></span><span class="c">C1</span><span class="c">C2</span><span class="c">C3</span>
+            <span class="h">18:30</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="lib">Libre</span><span class="ocu"><span class="sr">Ocupada</span></span>
+            <span class="h">20:00</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="sel">Libre ✓</span><span class="lib">Libre</span>
+            <span class="h">21:30</span><span class="lib">Libre</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="ocu"><span class="sr">Ocupada</span></span>
+          </div>
+          <div class="celu-boton">Pedir turno · 20:00</div>
+        </div>
+      </figure>
     </div>
   </div>
 
+  <!-- GESTIÓN INTEGRAL: lo que el club necesita todos los días. -->
+  <section id="gestion" class="primera">
+    <div class="wrap">
+      <p class="eyebrow aparece">Gestión integral</p>
+      <h2 class="aparece">Lo de todos los días, sin cambiar cómo trabaja tu gente.</h2>
+      <p class="lead aparece">
+        Reservas, caja, socios, canchas, profes y torneos en una sola herramienta. Lo que entra por
+        WhatsApp, por el mostrador o desde la App del club queda en la misma grilla, y de ahí sale todo lo demás.
+      </p>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">Reservas</span><h3>Grilla por cancha y hora</h3><p>Eventuales, fijos semanales, clases y academia en la misma grilla. Sin doble reserva: lo garantiza la base, no la memoria del mostrador.</p></div>
+        <div class="cell"><span class="tag">Caja</span><h3>Apertura, cobros, arqueo y cierre Z</h3><p>Efectivo, transferencia, tarjeta o cuenta corriente. Cada peso queda en un libro que no se edita: se revierte.</p></div>
+        <div class="cell"><span class="tag">Socios</span><h3>Padrón, categorías y precios diferenciales</h3><p>Socio, abonado, cliente. Responsable de pago por familia, carnet al día, cuenta corriente.</p></div>
+        <div class="cell"><span class="tag">Canchas</span><h3>Tarifas por franja y mantenimiento</h3><p>Precio por categoría y horario. Tareas de mantenimiento con costo, que entran al resultado del club.</p></div>
+        <div class="cell"><span class="tag">Profesores y academia</span><h3>Clases, grupos y cuotas</h3><p>Disponibilidad, clases particulares, grupos por edad y nivel con cuota mensual. Lo que cobra el club y lo que le paga al profe.</p></div>
+        <div class="cell"><span class="tag">Torneos</span><h3>Inscripción, cuadro y programación</h3><p>Eliminación o round robin. Cada partido programado ocupa la cancha de verdad, y la inscripción se cobra en caja.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DEL CLUB: el cliente entra con el QR del mostrador o un enlace por
+       WhatsApp, con nombre y celular. Sin tiendas, sin cobro online, sin avisos. -->
+  <section id="app-del-club">
+    <div class="wrap app-grid">
+      <div>
+        <p class="eyebrow aparece">App del club</p>
+        <h2 class="aparece">Tus clientes reservan con un QR.</h2>
+        <p class="lead aparece">
+          Ponés el QR en el mostrador o mandás el enlace por WhatsApp. El cliente escribe su nombre y
+          su celular, ve la grilla del día y pide su turno. El pedido aparece al instante en tu grilla.
+        </p>
+        <ul class="lista aparece">
+          <li>Sin mail ni contraseña: nombre y celular, y queda guardado en su teléfono</li>
+          <li>Si el celular ya es de un cliente del club, lo aprobás vos antes de que entre</li>
+          <li>Confirmás cada pedido desde el mostrador, o dejás que se confirme solo</li>
+          <li>Los profes reservan sus clases desde la misma grilla</li>
+          <li>Vos ponés las reglas: cuántos días antes, cuántos turnos a la vez y si el cliente puede cancelar solo</li>
+          <li>Muestra qué canchas están libres, nunca quién juega</li>
+          <li>Se instala en el celular desde el navegador, sin bajar nada de una tienda</li>
+        </ul>
+      </div>
+      <figure class="celu aparece t1" aria-label="Ejemplo de la App del club en el celular">
+        <div class="celu-pantalla">
+          <div class="celu-cabeza"><small>App del club</small><b>Las Tipas Pádel</b></div>
+          <div class="dias"><span>Hoy</span><span class="hoy">Vie 27</span><span>Sáb 28</span><span>Dom 29</span></div>
+          <div class="mini">
+            <span class="c"></span><span class="c">C1</span><span class="c">C2</span><span class="c">C3</span>
+            <span class="h">17:00</span><span class="lib">Libre</span><span class="ocu">Ocupada</span><span class="lib">Libre</span>
+            <span class="h">18:30</span><span class="ocu">Ocupada</span><span class="lib">Libre</span><span class="ocu">Ocupada</span>
+            <span class="h">20:00</span><span class="ocu">Ocupada</span><span class="sel">Libre ✓</span><span class="lib">Libre</span>
+            <span class="h">21:30</span><span class="lib">Libre</span><span class="ocu">Ocupada</span><span class="ocu">Ocupada</span>
+          </div>
+          <div class="celu-boton">Pedir turno · 20:00 · Cancha 2</div>
+          <div class="pedido"><b>Tu pedido · Cancha 2 · 20:00</b>Viernes 27 · esperando que el club lo confirme</div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <!-- EL CLUB ENTERO: tres fotos (cuando esté el club demo, capturas del panel) -->
-  <section class="primera">
+  <section>
     <div class="wrap">
       <p class="eyebrow aparece">Para clubes de raqueta</p>
       <h2 class="aparece">Un club es mucho más que una grilla de turnos.</h2>
-      <p class="lead aparece">Canchas, gente, profesores, chicos que arrancan. RaketSense mira el club entero, no solo las reservas.</p>
+      <p class="lead aparece">Canchas, gente, profesores, chicos que arrancan. RaketSense acompaña el club entero, no solo las reservas.</p>
       <div class="vida">
         <div class="vida-card aparece">
           <div class="vida-captura"><Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" /></div>
@@ -189,6 +389,75 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
           <div class="vida-captura"><Foto nombre="academia" alt="Una mano saca una pelota del canasto de la clase" /></div>
           <div class="vida-texto"><b>Academia</b><span>Grupos por edad y nivel, cuotas al día y profes con la agenda completa.</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo sobre-oscuro" id="demo">
+    <div class="wrap demo-grid">
+      <div>
+        <p class="eyebrow aparece">Demo</p>
+        <h2 class="aparece">Probá un día en un club de pádel.</h2>
+        <p class="lead aparece">
+          Recorré Las Tipas Pádel, un club de ejemplo que usa RaketSense hace cuatro meses.
+          Siete pasos, a tu ritmo, sin registrarte.
+        </p>
+        <div class="demo-pasos aparece">
+          <span>Abrir la caja</span><span>Reservar una cancha</span><span>Cobrar</span><span>Encontrar las horas flojas</span><span>Cerrar la caja</span>
+        </div>
+        <a href={demoUrl} class="btn btn-primary btn-lg aparece">Probá la demo →</a>
+      </div>
+      <a href={demoUrl} class="marco aparece t1" aria-label="Abrir la demo de RaketSense">
+        <div class="marco-barra"><i></i><i></i><i></i><span>{new URL(demoUrl).host}</span></div>
+        <div class="marco-cuerpo"><Foto nombre="demo" alt="Grilla de reservas de la demo de RaketSense" variante="padel" /></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- INTELIGENCIA: lo que el club descubre con sus propios datos. Panel de
+       ejemplo + las seis preguntas. Sin promesas de funciones de IA. -->
+  <section id="inteligencia">
+    <div class="wrap">
+      <p class="eyebrow aparece">Y además, inteligencia</p>
+      <h2 class="aparece">Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.</h2>
+      <p class="lead aparece">
+        Todo lo que el mostrador carga se convierte en una lectura del club. Cada mañana, el panel te
+        dice cómo viene el mes y dónde está la próxima oportunidad. Pensado desde el primer día para
+        trabajar con inteligencia artificial sobre los datos reales de tu club.
+      </p>
+
+      <div class="verdict aparece" id="panel" aria-label="Ejemplo del panel de Las Tipas Pádel, un club de ejemplo">
+        <div class="verdict-bar">
+          <span><b>Panel</b> · Las Tipas Pádel</span>
+          <span>Noviembre · actualizado 08:10</span>
+        </div>
+        <div class="verdict-body">
+          <p class="eyebrow">Cómo va el club</p>
+          <h3>Noviembre viene 14% arriba: los martes y jueves a la noche ya se llenan.</h3>
+          <p>Una de cada cinco reservas ya entra por la App del club. La academia suma un grupo nuevo.</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Cobrado</div><div class="v">$ 12,2 M</div><div class="d"><span class="pos">↑ 14%</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Ocupación</div><div class="v">72%</div><div class="d"><span class="pos">↑ 4 pts</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Gente activa</div><div class="v">318</div><div class="d"><span class="pos">↑ 22</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Resultado</div><div class="v">$ 4,6 M</div><div class="d">margen 38%</div></div>
+        </div>
+        <div class="todo">
+          <div class="todo-row"><div>Sábado de 9 a 12 con 3 canchas libres<small>La mañana del fin de semana es la que más lugar tiene.</small></div><span class="act">Armar una clínica →</span></div>
+          <div class="todo-row"><div>12 clientes nuevos este mes<small>Entraron por la App del club.</small></div><span class="act">Ver quiénes →</span></div>
+          <div class="todo-row"><div>Sub-14 de los jueves con 3 lugares<small>El grupo de las 18:30 tiene lista para crecer.</small></div><span class="act">Ver grupo →</span></div>
+        </div>
+      </div>
+
+      <p class="lead preguntas-intro aparece">Seis preguntas que hoy contestás a ojo, respondidas con lo que el mostrador carga todos los días.</p>
+      <div class="questions">
+        <div class="q aparece"><b>¿De dónde viene la plata?</b><span>Ingresos por fuente: alquiler, academia, buffet, torneos. Cuál crece y cuál se cae.</span></div>
+        <div class="q aparece t1"><b>¿Cuándo tengo las canchas vacías?</b><span>Ocupación por día y hora. La franja muerta del martes, con nombre y apellido.</span></div>
+        <div class="q aparece t2"><b>¿Gané o perdí este mes?</b><span>Ingresos contra egresos, con costos reales de profesores y buffet, no facturación bruta.</span></div>
+        <div class="q aparece"><b>¿Quién dejó de venir?</b><span>Socios en riesgo antes de que se vayan del todo. Retención es plata.</span></div>
+        <div class="q aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, clases y grupos por profesor, mes a mes. Datos para que cada profe llene su agenda.</span></div>
+        <div class="q aparece t2"><b>¿Cómo vienen los cobros?</b><span>Cuenta corriente por familia, saldos claros y cobro directo desde la caja.</span></div>
       </div>
     </div>
   </section>
@@ -217,100 +486,6 @@ import { demoUrl, waitlistHref } from '../lib/contacto';
           <div class="hito"><b>+15 años</b><span>dirigiendo una academia de tenis</span></div>
           <div class="hito"><b>Gestión</b><span>licenciatura y oficio de club</span></div>
           <div class="hito"><b>IA</b><span>ingeniería aplicada a tus datos</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEMO -->
-  <section class="demo sobre-oscuro" id="demo">
-    <div class="wrap demo-grid">
-      <div>
-        <p class="eyebrow aparece">Demo</p>
-        <h2 class="aparece">Probá un día en un club de pádel.</h2>
-        <p class="lead aparece">
-          Recorré Las Tipas Pádel, un club de ejemplo que usa RaketSense hace cuatro meses.
-          Siete pasos, a tu ritmo, sin registrarte.
-        </p>
-        <div class="demo-pasos aparece">
-          <span>Abrir la caja</span><span>Reservar una cancha</span><span>Cobrar</span><span>Encontrar las horas flojas</span><span>Cerrar la caja</span>
-        </div>
-        <a href={demoUrl} class="btn btn-primary btn-lg aparece">Probá la demo →</a>
-      </div>
-      <a href={demoUrl} class="marco aparece t1" aria-label="Abrir la demo de RaketSense">
-        <div class="marco-barra"><i></i><i></i><i></i><span>{new URL(demoUrl).host}</span></div>
-        <div class="marco-cuerpo"><Foto nombre="demo" alt="Grilla de reservas de la demo de RaketSense" variante="padel" /></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- INTELIGENCIA: posicionamiento + las seis preguntas. Sin promesas de funciones de IA. -->
-  <section id="inteligencia">
-    <div class="wrap">
-      <p class="eyebrow aparece">Inteligencia</p>
-      <h2 class="aparece">Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.</h2>
-      <p class="lead aparece">
-        Seis preguntas que hoy contestás a ojo, respondidas con lo que el mostrador carga todos
-        los días. Pensado desde el primer día para trabajar con inteligencia artificial sobre los
-        datos reales de tu club.
-      </p>
-      <div class="questions">
-        <div class="q aparece"><b>¿De dónde viene la plata?</b><span>Ingresos por fuente: alquiler, academia, buffet, torneos. Cuál crece y cuál se cae.</span></div>
-        <div class="q aparece t1"><b>¿Cuándo tengo las canchas vacías?</b><span>Ocupación por día y hora. La franja muerta del martes, con nombre y apellido.</span></div>
-        <div class="q aparece t2"><b>¿Gané o perdí este mes?</b><span>Ingresos contra egresos, con costos reales de profesores y buffet, no facturación bruta.</span></div>
-        <div class="q aparece"><b>¿Quién dejó de venir?</b><span>Socios en riesgo antes de que se vayan del todo. Retención es plata.</span></div>
-        <div class="q aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, clases y grupos por profesor, mes a mes. Datos para que cada profe llene su agenda.</span></div>
-        <div class="q aparece t2"><b>¿Cómo vienen los cobros?</b><span>Cuenta corriente por familia, saldos claros y cobro directo desde la caja.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GESTIÓN INTEGRAL -->
-  <section id="gestion">
-    <div class="wrap">
-      <p class="eyebrow aparece">Gestión integral</p>
-      <h2 class="aparece">La captura del dato, sin cambiar cómo trabaja tu gente.</h2>
-      <p class="lead aparece">El socio sigue reservando por WhatsApp o en el mostrador, o pide su turno desde el celular. El staff lo carga en segundos, y de ahí sale todo lo demás.</p>
-      <div class="grid-3 aparece">
-        <div class="cell"><span class="tag">Reservas</span><h3>Grilla por cancha y hora</h3><p>Eventuales, fijos semanales, clases y academia en la misma grilla. Sin doble reserva: lo garantiza la base, no la memoria del mostrador.</p></div>
-        <div class="cell"><span class="tag">Caja</span><h3>Apertura, cobros, arqueo y cierre Z</h3><p>Efectivo, transferencia, tarjeta o cuenta corriente. Cada peso queda en un libro que no se edita: se revierte.</p></div>
-        <div class="cell"><span class="tag">Socios</span><h3>Padrón, categorías y precios diferenciales</h3><p>Socio, abonado, cliente. Responsable de pago por familia, carnet al día, cuenta corriente.</p></div>
-        <div class="cell"><span class="tag">Canchas</span><h3>Tarifas por franja y mantenimiento</h3><p>Precio por categoría y horario. Tareas de mantenimiento con costo, que entran al resultado del club.</p></div>
-        <div class="cell"><span class="tag">Profesores y academia</span><h3>Clases, grupos y cuotas</h3><p>Disponibilidad, clases particulares, grupos por edad y nivel con cuota mensual. Lo que cobra el club y lo que le paga al profe.</p></div>
-        <div class="cell"><span class="tag">Torneos</span><h3>Inscripción, cuadro y programación</h3><p>Eliminación o round robin. Cada partido programado ocupa la cancha de verdad, y la inscripción se cobra en caja.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- APP DE CLIENTES: el club invita a cada cliente. Sin registro abierto, sin tiendas, sin cobro online. -->
-  <section id="app-clientes">
-    <div class="wrap app-grid">
-      <div>
-        <p class="eyebrow aparece">App de clientes</p>
-        <h2 class="aparece">Tus clientes piden turno desde el celular.</h2>
-        <p class="lead aparece">
-          Invitás a cada cliente desde su ficha y le llega el enlace por WhatsApp. Ve los horarios
-          libres, pide su turno y el pedido aparece al instante en la grilla del club.
-        </p>
-        <ul class="lista aparece">
-          <li>Entra sólo quien vos invitás</li>
-          <li>Confirmás cada pedido desde el mostrador, o dejás que se confirme solo</li>
-          <li>Vos ponés las reglas: anticipación, turnos a la vez y hasta cuándo se cancela</li>
-          <li>Nunca muestra quién ocupa una cancha</li>
-          <li>Se instala en el celular desde el navegador, sin bajar nada de una tienda</li>
-        </ul>
-      </div>
-      <div class="celu aparece t1" aria-label="Ejemplo de la app de clientes">
-        <div class="celu-pantalla">
-          <div class="celu-cabeza"><small>Las Tipas Pádel</small><b>Elegí tu turno · jueves</b></div>
-          <div class="turnos">
-            <div class="turno"><span><b>18:00</b> · Cancha 3</span><span>Libre</span></div>
-            <div class="turno elegido"><span><b>19:00</b> · Cancha 1</span><span>Libre</span></div>
-            <div class="turno ocupado"><span><b>20:30</b> · Cancha 1</span><span>Ocupada</span></div>
-            <div class="turno"><span><b>20:30</b> · Cancha 2</span><span>Libre</span></div>
-          </div>
-          <div class="celu-boton">Pedir turno</div>
-          <div class="pedido"><b>Tu pedido · Jueves 19:00 · Cancha 1</b>Esperando que el club lo confirme</div>
         </div>
       </div>
     </div>
