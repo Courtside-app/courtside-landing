@@ -2,11 +2,11 @@
 
 ## Product Overview
 
-**RaketSense** (formerly Courtside, renamed Oct 2026 — the repos keep the old name for now) is the **intelligence platform for racquet clubs** (tennis/padel): integral management + analytics, positioned on AI, The buyer and only user is **whoever administers the club** (owner, manager, front desk) — not the player. Operational features (bookings, cash, members, coaches, academy, tournaments) capture the data that feeds the Panel, which is the actual differentiator.
+**RaketSense** (formerly Courtside, renamed Oct 2026 — the repos keep the old name for now) is an **integral management platform for racquet clubs** (tennis/padel), with analytics as the discovery further down the page (decided 5-dic-2026: the headline sells what clubs need, intelligence comes after). The buyer and only user is **whoever administers the club** (owner, manager, front desk) — not the player (clients only book through the «App del club»). Operational features (bookings, cash, members, coaches, academy, tournaments) capture the data that feeds the Panel, which is the actual differentiator.
 
 This repo is the **marketing landing page**: a static Astro site that presents the product and drives visitors to **ask for a demo** (onboarding is assisted, one club at a time — there is no public signup).
 
-> Scope and doctrine live in `courtside-admin/docs/strategy/README.md` (E1–E11). Read it before changing the copy: the landing must not promise open signup for players, an app-store app, notifications or MercadoPago / online payment — those are out of scope on purpose. **The «App de clientes» is real (since Nov 2026) and is shown** (section `#app-clientes`): the club invites each client, who asks for a turn from the phone. Describe only what `courtside-admin` CLAUDE.md «App de clientes» says it does.
+> Scope and doctrine live in `courtside-admin/docs/strategy/README.md` (E1–E11). Read it before changing the copy: the landing must not promise open signup for players, an app-store app, notifications or MercadoPago / online payment — those are out of scope on purpose. **The «App del club» is real and is shown** (section `#app-del-club`; it replaced the «App de clientes» in Dec 2026): the client enters by scanning the club's QR or with a link sent by WhatsApp, typing name + phone (no mail, no password); if the phone belongs to an existing client the club approves it first; they see the club's grid of the day (never who occupies a court) and request a turn, which the club confirms from the desk (or lets auto-confirm); profes book their lessons; the club sets the rules (days ahead, turns at once, whether clients may cancel). Installs from the browser, no store, no online payment, no notifications. Describe only what `courtside-admin` CLAUDE.md says the module does.
 
 This is one of 3 repos:
 
@@ -17,7 +17,7 @@ This is one of 3 repos:
 ## Tech Stack
 
 - **Framework:** Astro (SSG — zero JS by default, SEO optimized)
-- **Styling:** Vanilla CSS in a `<style>` block (no Tailwind). Same visual system as the admin: **diseño B «Noche de pádel» (nov 2026)** — dark only (navy `#070e22`), lime `#d6f04a` = action and brand (the logo's dot is the ball; text on a lime button is `--sobre-accent`), celeste `--pos` = good news, coral `--neg` = needs attention (always with an arrow or text), Barlow Condensed uppercase for headings (`--font-titulo`) + Inter, 1px hairlines, 5–7px radii, tabular numbers. The hero photo is `public/img/portada.jpg` (the padel court, navy overlay). Tokens live in `src/layouts/Base.astro`; if the admin's `styles.css` changes a B color, change it here too.
+- **Styling:** Vanilla CSS in a `<style>` block (no Tailwind). Same visual system as the admin: **diseño B «Noche de pádel» (nov 2026)** — dark only (navy `#070e22`), lime `#d6f04a` = action and brand (the logo's dot is the ball; text on a lime button is `--sobre-accent`), celeste `--pos` = good news, coral `--neg` = needs attention (always with an arrow or text), Barlow Condensed uppercase for headings (`--font-titulo`) + Inter, 1px hairlines, 5–7px radii, tabular numbers. The hero photo is `public/img/portada.jpg` (the padel court, navy overlay). Tokens live in `src/layouts/Base.astro` (including `--cancha-padel`, the court color of the hero grid); if the admin's `styles.css` changes a B color, change it here too.
 - **Deploy:** Azure Static Web Apps (Free) via `.github/workflows/azure-static-web-apps.yml`
 
 ## Project Structure
@@ -27,7 +27,7 @@ courtside-landing/
 ├── src/lib/contacto.ts          # WhatsApp, mail, URL del panel y de la demo (demoUrl): un solo lugar
 ├── src/layouts/Base.astro       # head, estilos globales (tokens), nav, pie, WhatsApp flotante, aparición al bajar
 ├── src/components/Foto.astro    # hueco de foto: muestra public/img/<nombre>.* o, si falta, un dibujo de canchas (Cancha.astro)
-├── src/pages/index.astro        # portada con foto + Panel de ejemplo, tres capturas (tenis, pádel, academia), quiénes, demo, inteligencia + 6 preguntas, gestión, precio
+├── src/pages/index.astro        # portada con foto + grilla de Reservas de ejemplo (y el celular de la App del club), gestión, App del club, el club entero (tenis, pádel, academia), demo, inteligencia (Panel de ejemplo + 6 preguntas), quiénes, precio
 ├── src/pages/club-semilla.astro # página del Programa Clubes Semilla: video (si existe), qué recibe / qué se pide, pasos, formulario → WhatsApp
 ├── public/img/                  # fotos y capturas (ver «Fotos y video»)
 ├── public/video/                # club-semilla.mp4 + .jpg, generados
@@ -86,14 +86,14 @@ Each CTA has its own WhatsApp message (`waitlistHref`, `helloHref`; the Clubes S
 
 ## Content rules
 
-- Titular de la portada: **«Inteligencia de negocio para tu club.»** (nov 2026; antes «Conocé cómo va tu club antes de que te lo cuenten»). Pie y descripciones: «Inteligencia para clubes de tenis y pádel». Contrast with the competition (booking apps): «Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.»
+- Titular de la portada: **«Todo tu club en un solo lugar.»** (5-dic-2026; antes «Inteligencia de negocio para tu club.»). Bajada: gestión integral + «tus clientes reservan desde el celular con un QR». Pie y descripciones: «Gestión integral para clubes de tenis y pádel». La inteligencia es un descubrimiento más abajo (sección `#inteligencia`, «Y además, inteligencia»). Orden de la home: portada → gestión → App del club → el club entero → demo → inteligencia → quiénes → precio. Contrast with the competition (booking apps): «Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.»
 - **AI is positioning, not a feature list.** Say the platform is built on the club's real data and designed to work with AI; do not promise specific AI features until they ship.
 - **Tone toward coaches and clients is never accusatory**: coaches refer clubs to us. Talk about growing the academy and keeping collections in order, not «who bills» or «who owes».
 - **No fixed price on the page**: «abono mensual en pesos ≈ dos alquileres de cancha». No USD amount.
 - Spanish (rioplatense: "vos", "mostrador", "socio"). Target: clubs in Argentina, 3–20 courts.
-- Lead with the answer, then the data — same as the Panel. The hero mock ("Cómo va el club") is text, not a screenshot, so it stays legible on mobile and in dark mode.
+- Lead with the answer, then the data — same as the Panel. The mocks are HTML text, not screenshots, so they stay legible on mobile: the hero shows the Reservas grid of **Las Tipas Pádel** (the fictitious demo club; never a real club's name) with the App del club phone beside it on wide screens (at 390 px only the grid, scrolling inside its frame); the Panel mock («Cómo va el club», positive, no debt amounts) lives in `#inteligencia`.
 - The **six questions** section mirrors `docs/strategy/README.md §7` in `courtside-admin`. If the Panel changes, change both.
-- No "reservá online" for anyone, no open player signup, no app-store app, no MercadoPago checkout. The App de clientes section uses an HTML phone mock (text, like the Panel mock), not a screenshot.
+- No "reservá online" for anyone, no open player signup, no app-store app, no MercadoPago checkout. The App del club section uses an HTML phone mock (text, like the Panel mock), not a screenshot.
 - Two pages (home + `/club-semilla`) and fast: no framework JS, only three small inline scripts (reveal on scroll, form → WhatsApp, Sensei). The form stores nothing: it builds the WhatsApp message.
 - The demo link is `demoUrl` in `src/lib/contacto.ts` (guided demo, a separate static site on Cloudflare Pages): `https://demo.raketsense.com` since 13-nov-2026 (the browser frame on the home shows whatever host `demoUrl` has).
 - No price and no «meses gratis» on the page (decided 12-nov-2026).

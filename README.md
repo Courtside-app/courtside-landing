@@ -1,10 +1,10 @@
 # RaketSense — Landing
 
-Sitio estático de marketing para **RaketSense** (antes Courtside): inteligencia para clubes de tenis y pádel. Presenta el producto y ofrece dos puertas de entrada: **lista de espera** y **Programa Clubes Semilla**, las dos por WhatsApp (el onboarding es asistido; no hay registro público).
+Sitio estático de marketing para **RaketSense** (antes Courtside): gestión integral para clubes de tenis y pádel. Presenta el producto y ofrece dos puertas de entrada: **lista de espera** y **Programa Clubes Semilla**, las dos por WhatsApp (el onboarding es asistido; no hay registro público).
 
 ## Qué es RaketSense
 
-Una plataforma para **quien administra el club**: reservas, caja, socios, canchas, profesores, academia y torneos en un solo lugar, y un Panel que cada mañana dice cómo viene el mes y qué hay que resolver. El socio no es usuario: sigue reservando por WhatsApp o en el mostrador; el staff carga, el Panel responde.
+Una plataforma para **quien administra el club**: reservas, caja, socios, canchas, profesores, academia y torneos en un solo lugar, y un Panel que cada mañana dice cómo viene el mes y qué hay que resolver. Los clientes reservan con la **App del club**: escanean el QR del mostrador o abren el enlace que el club manda por WhatsApp, ponen nombre y celular (sin mail ni contraseña), ven la grilla del día y piden su turno; el club lo confirma desde el mostrador. Lo que entra por WhatsApp o en el mostrador lo carga el staff.
 
 - **Target:** clubes de tenis y pádel de Argentina, 3 a 20 canchas.
 - **Modelo:** SaaS multi-tenant (un backend + una base, aislado por `club_id`). Suscripción mensual por club, a precio fijo (el monto no se publica); sin límite de canchas ni socios.
