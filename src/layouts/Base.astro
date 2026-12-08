@@ -1,5 +1,5 @@
 ---
-import { adminAppUrl, demoUrl, helloHref } from '../lib/contacto';
+import { adminAppUrl, altaUrl, apiUrl, demoUrl, helloHref, terminosUrl } from '../lib/contacto';
 import Sensei from '../components/Sensei.astro';
 
 interface Props {
@@ -249,10 +249,15 @@ const year = new Date().getFullYear();
       .foot-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
       footer a { color: var(--ink2); text-decoration: none; }
       footer a:hover { color: var(--ink); }
+      .foot-jugador { margin-top: 0.9rem; }
+      @media (max-width: 400px) { .nav-links { gap: 0.9rem; } .logo { font-size: 1rem; } }
+
+      /* Precio tachado (el de lista, al lado del de Fundadores). */
+      s.antes { color: var(--muted); text-decoration-thickness: 1.5px; }
     </style>
   </head>
 
-  <body>
+  <body data-api={apiUrl}>
     <nav class="nav">
       <div class="wrap nav-inner">
         <a href="/" class="logo">
@@ -262,10 +267,10 @@ const year = new Date().getFullYear();
         <div class="nav-links">
           <a href="/#gestion" class="hide-sm">Gestión</a>
           <a href="/#app-del-club" class="hide-sm">App del club</a>
-          <a href="/#inteligencia" class="hide-sm">Inteligencia</a>
-          <a href="/club-semilla" class="hide-sm">Clubes Semilla</a>
-          <a href={adminAppUrl} class="hide-sm">Ingresar</a>
-          <a href={demoUrl} class="btn btn-primary">Probá la demo</a>
+          <a href="/#precio" class="hide-sm">Precio</a>
+          <a href="/club-semilla" class="hide-sm">Clubes Fundadores</a>
+          <a href={adminAppUrl}>Ingresar</a>
+          <a href={altaUrl} class="btn btn-primary" data-alta>Probalo gratis</a>
         </div>
       </div>
     </nav>
@@ -277,10 +282,13 @@ const year = new Date().getFullYear();
         <span>© {year} RaketSense · Gestión integral para clubes de tenis y pádel</span>
         <span class="foot-links">
           <a href={demoUrl}>Demo</a>
-          <a href="/club-semilla">Clubes Semilla</a>
+          <a href="/#precio">Precio</a>
+          <a href="/club-semilla">Clubes Fundadores</a>
+          <a href={terminosUrl}>Términos y privacidad</a>
           <a href={adminAppUrl}>Ingresar al panel</a>
         </span>
       </div>
+      <p class="wrap foot-jugador">¿Jugás y querés reservar? Pedile el QR a tu club.</p>
     </footer>
 
     <a href={helloHref} class="wa" aria-label="Escribinos por WhatsApp">
@@ -301,6 +309,45 @@ const year = new Date().getFullYear();
           });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         els.forEach(function (e) { io.observe(e); });
+      })();
+
+      // De dónde viene la visita: `?ref=instagram` en el enlace que se publica
+      // en cada canal. Se recuerda en la pestaña y viaja en cada «Probalo
+      // gratis» hasta el panel, que lo guarda en el club. Mismo formato que
+      // `origenDelAlta()` del panel; lo demás se ignora.
+      (function () {
+        var ref = null;
+        try {
+          ref = new URLSearchParams(location.search).get('ref');
+          ref = ref ? ref.trim().toLowerCase() : null;
+          if (ref && /^[a-z0-9_-]{1,30}$/.test(ref)) sessionStorage.setItem('raketsense_ref', ref);
+          ref = sessionStorage.getItem('raketsense_ref');
+        } catch (e) { return; }
+        if (!ref) return;
+        document.querySelectorAll('a[data-alta]').forEach(function (a) {
+          var u = new URL(a.href);
+          u.searchParams.set('ref', ref);
+          a.href = u.toString();
+        });
+      })();
+
+      // Lugares de Clubes Fundadores: los cuenta el backend. Sin respuesta,
+      // cada [data-cupos] se queda con su texto (que no lleva número).
+      (function () {
+        var els = document.querySelectorAll('[data-cupos]');
+        var api = document.body.dataset.api;
+        if (!els.length || !api || !window.fetch) return;
+        fetch(api + '/publico/oferta')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (o) {
+            var n = o && o.cuposFundador;
+            if (typeof n !== 'number' || n < 0 || n > 10) return;
+            var texto = n === 0
+              ? 'Ya se ocuparon los 10 lugares.'
+              : n === 1 ? 'Queda 1 lugar de 10.' : 'Quedan ' + n + ' lugares de 10.';
+            els.forEach(function (e) { e.textContent = texto; });
+          })
+          .catch(function () {});
       })();
     </script>
   </body>

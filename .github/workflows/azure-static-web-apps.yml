@@ -24,9 +24,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Azure/static-web-apps-deploy@v1
         env:
-          # La vista previa de un PR le pregunta a desarrollo (dev.raketsense.com);
-          # master (raketsense.com) usa el valor por defecto de contacto.ts: producción.
+          # La vista previa de un PR le pregunta a desarrollo (dev.raketsense.com) y
+          # registra los clubes ahí; master (raketsense.com) usa los valores por
+          # defecto de contacto.ts: producción.
           PUBLIC_API_URL: ${{ github.event_name == 'pull_request' && 'https://dev.raketsense.com/api' || '' }}
+          PUBLIC_APP_URL: ${{ github.event_name == 'pull_request' && 'https://dev.raketsense.com' || '' }}
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}

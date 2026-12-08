@@ -1,14 +1,14 @@
 # RaketSense — Landing
 
-Sitio estático de marketing para **RaketSense** (antes Courtside): gestión integral para clubes de tenis y pádel. Presenta el producto y ofrece dos puertas de entrada: **lista de espera** y **Programa Clubes Semilla**, las dos por WhatsApp (el onboarding es asistido; no hay registro público).
+Sitio estático de marketing para **RaketSense** (antes Courtside): gestión integral para clubes de tenis y pádel. Presenta el producto y ofrece dos puertas de entrada: **«Probalo gratis»** (el club se registra solo en el panel, 14 días sin tarjeta) y **«Arrancá con tus datos»** (por WhatsApp: el equipo carga el club desde sus planillas). Los primeros 10 clubes que pagan son **Clubes Fundadores** (la mitad el primer año).
 
 ## Qué es RaketSense
 
 Una plataforma para **quien administra el club**: reservas, caja, socios, canchas, profesores, academia y torneos en un solo lugar, y un Panel que cada mañana dice cómo viene el mes y qué hay que resolver. Los clientes reservan con la **App del club**: escanean el QR del mostrador o abren el enlace que el club manda por WhatsApp, ponen nombre y celular (sin mail ni contraseña), ven la grilla del día y piden su turno; el club lo confirma desde el mostrador. Lo que entra por WhatsApp o en el mostrador lo carga el staff.
 
 - **Target:** clubes de tenis y pádel de Argentina, 3 a 20 canchas.
-- **Modelo:** SaaS multi-tenant (un backend + una base, aislado por `club_id`). Suscripción mensual por club, a precio fijo (el monto no se publica); sin límite de canchas ni socios.
-- **Etapa (oct 2026):** pre-lanzamiento, programa Clubes Semilla con condiciones especiales a cambio de feedback real.
+- **Modelo:** SaaS multi-tenant (un backend + una base, aislado por `club_id`). Un solo plan, todo incluido: $ 75.000 por mes o $ 720.000 por año (precios en `src/lib/oferta.ts`, copia de `OFERTA` del admin); sin límite de canchas ni socios.
+- **Etapa (dic 2026):** lanzamiento con alta sola y Clubes Fundadores.
 
 ## Las seis respuestas del Panel
 
@@ -29,7 +29,7 @@ npm run dev     # http://localhost:4321
 npm run build   # dist/
 ```
 
-Antes de publicar, completar `contactWhatsApp`, `contactEmail` y `adminAppUrl` al principio de `src/pages/index.astro`. Ver `CLAUDE.md` para las reglas de contenido.
+Contacto, panel y API: `src/lib/contacto.ts`. Precios: `src/lib/oferta.ts`. Ver `CLAUDE.md` para las reglas de contenido.
 
 ## Deploy
 

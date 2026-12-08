@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import { demoUrl, waitlistHref } from '../lib/contacto';
+import { altaUrl, datosHref, demoUrl } from '../lib/contacto';
+import { OFERTA, pesos, porMes } from '../lib/oferta';
 
 /* Grilla de ejemplo de la portada: la noche de Las Tipas Pádel (el club de la
    demo). `null` = turno libre. `tipo`: reserva, fijo, clase, app (pedido de la
@@ -215,15 +216,40 @@ const estado: Record<string, string> = {
     @media (max-width: 860px) { .quienes { grid-template-columns: 1fr; gap: 1.5rem; } }
     @media (max-width: 520px) { .hitos { grid-template-columns: 1fr; } }
 
-    /* Precio + Clubes Semilla: dos tarjetas gemelas (misma estructura, mismo alto, botón al pie). */
+    /* Precio: mes a mes y pagando el año, dos tarjetas gemelas (misma estructura, mismo alto, botón al pie). */
     .price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-top: 2rem; }
     .price-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 1.75rem; }
     .price-card.seed { border-color: var(--accent); background: var(--accent-soft); }
     .price-card h3 { font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5rem; }
-    .price-card p { color: var(--ink2); font-size: 0.95rem; min-height: 3em; }
+    .price-card p { color: var(--ink2); font-size: 0.95rem; }
+    .price-card .monto { color: var(--ink2); }
+    .price-card .monto b { display: block; font-family: var(--font-titulo); font-size: 2.6rem; font-weight: 700; color: var(--ink); line-height: 1.05; }
+    .price-card .fundador { margin-top: 0.6rem; font-size: 0.88rem; }
+    .price-card .fundador b { color: var(--accent-ink); }
     .price-card .lista { margin: 1.1rem 0 1.5rem; }
     .price-card .btn { margin-top: auto; align-self: flex-start; }
-    @media (max-width: 760px) { .price { grid-template-columns: 1fr; } .price-card p { min-height: 0; } }
+    @media (max-width: 760px) { .price { grid-template-columns: 1fr; } }
+    .fundadores-banda {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
+      margin-top: 14px; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 9px;
+      text-decoration: none; color: var(--ink2); font-size: 0.95rem; transition: border-color 150ms;
+    }
+    .fundadores-banda:hover { border-color: var(--accent); }
+    .fundadores-banda b { color: var(--ink); }
+    .fundadores-banda .ir { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+    .sin-tarjeta { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* Alta con tus datos: pasos a la izquierda, qué cargamos a la derecha. */
+    .datos-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: start; }
+    .datos-grid .steps { grid-template-columns: 1fr; gap: 1.25rem; }
+    .caja-datos { display: grid; gap: 1rem; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent-soft); padding: 1.5rem; }
+    .caja-datos h3 { font-size: 1.1rem; }
+    .caja-datos .incluida { color: var(--ink2); font-size: 0.92rem; }
+    .caja-datos .incluida b { color: var(--ink); }
+    .caja-datos .btn { justify-self: start; }
+    .caja-datos small { color: var(--muted); font-size: 0.8rem; }
+    @media (max-width: 860px) { .datos-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .jugador { margin-top: 1.25rem; font-size: 0.88rem; color: var(--muted); }
 
     /* App del club: texto + el celular dibujado en HTML (no captura), como la grilla de la portada. */
     .app-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
@@ -239,7 +265,7 @@ const estado: Record<string, string> = {
       <Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" />
     </div>
     <div class="wrap">
-      <a href="/club-semilla" class="pill"><b>Próximo lanzamiento</b> Programa Clubes Semilla abierto →</a>
+      <a href="/club-semilla" class="pill"><b>Clubes Fundadores</b> Los primeros {OFERTA.cuposFundador} clubes pagan la mitad →</a>
       <p class="eyebrow">Tenis · Pádel · Gestión integral</p>
       <h1>Todo tu club <span>en un solo lugar.</span></h1>
       <p class="lead">
@@ -247,10 +273,12 @@ const estado: Record<string, string> = {
         Y tus clientes reservan desde el celular con un QR.
       </p>
       <div class="hero-actions">
-        <a href={demoUrl} class="btn btn-primary btn-lg">Probá la demo</a>
-        <a href="/club-semilla" class="btn btn-lg">Quiero ser Club Semilla</a>
+        <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
+        <a href="#con-tus-datos" class="btn btn-lg">Arrancá con tus datos</a>
       </div>
-      <p class="hero-note">Siete pasos en un club de ejemplo. Sin registrarte.</p>
+      <p class="hero-note">
+        Sin tarjeta. Tu club andando en 10 minutos. · <a href={demoUrl}>O mirá la demo</a>, sin registrarte.
+      </p>
     </div>
   </header>
 
@@ -355,6 +383,7 @@ const estado: Record<string, string> = {
           <li>Muestra qué canchas están libres, nunca quién juega</li>
           <li>Se instala en el celular desde el navegador, sin bajar nada de una tienda</li>
         </ul>
+        <p class="jugador aparece">¿Jugás y querés reservar? Pedile el QR a tu club.</p>
       </div>
       <figure class="celu aparece t1" aria-label="Ejemplo de la App del club en el celular">
         <div class="celu-pantalla">
@@ -371,6 +400,19 @@ const estado: Record<string, string> = {
           <div class="pedido"><b>Tu pedido · Cancha 2 · 20:00</b>Viernes 27 · esperando que el club lo confirme</div>
         </div>
       </figure>
+    </div>
+  </section>
+
+  <!-- CONTRA QUÉ SE COMPARA: la planilla de siempre o un sistema hecho a medida. -->
+  <section id="por-que">
+    <div class="wrap">
+      <p class="eyebrow aparece">Por qué RaketSense</p>
+      <h2 class="aparece">Más simple que tu Excel. Más barato que hacerlo a medida.</h2>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">Desde el primer día</span><h3>Tus datos adentro</h3><p>Cargás tus clientes desde una planilla, o nos la pasás y la cargamos nosotros. No arrancás de cero.</p></div>
+        <div class="cell"><span class="tag">Soporte</span><h3>Te responde una persona</h3><p>Del equipo que lo construye, por WhatsApp. No un formulario ni un bot.</p></div>
+        <div class="cell"><span class="tag">Tus datos</span><h3>Tu información es tuya</h3><p>Los datos son del club, no nuestros. Si un día te vas, te los damos en planillas.</p></div>
+      </div>
     </div>
   </section>
 
@@ -495,37 +537,78 @@ const estado: Record<string, string> = {
     </div>
   </section>
 
-  <!-- PRECIO -->
+  <!-- ALTA CON TUS DATOS: el club que ya funciona con planillas entra con todo cargado. -->
+  <section id="con-tus-datos">
+    <div class="wrap datos-grid">
+      <div>
+        <p class="eyebrow aparece">Alta con tus datos</p>
+        <h2 class="aparece">Arrancá con tus datos.</h2>
+        <p class="lead aparece">
+          ¿Tu club ya funciona con planillas, otro sistema o un cuaderno? Nos pasás lo que tengas y
+          entrás con tu club cargado, en menos de 30 días.
+        </p>
+        <div class="steps aparece">
+          <div class="step"><h3>Nos pasás tus planillas</h3><p>Como estén: Excel, Google, el sistema que uses hoy.</p></div>
+          <div class="step"><h3>Las cargamos nosotros</h3><p>Ordenamos los datos y te consultamos lo que no se entienda.</p></div>
+          <div class="step"><h3>Entrás y ves tu club</h3><p>Con tu historia adentro, el Panel arranca comparando desde el primer día.</p></div>
+        </div>
+      </div>
+      <div class="caja-datos aparece t1">
+        <h3>Qué cargamos</h3>
+        <ul class="lista">
+          <li>Clientes y socios, con su categoría</li>
+          <li>Turnos fijos</li>
+          <li>Grupos de academia y sus alumnos</li>
+          <li>Precios por cancha y horario</li>
+          <li>Historial de reservas y cobros, hasta 12 meses</li>
+        </ul>
+        <p class="incluida"><b>Incluida en el plan anual.</b> Garantía de {OFERTA.diasDeGarantia} días: si no te sirve, te devolvemos todo.</p>
+        <a href={datosHref} class="btn btn-primary">Arrancá con tus datos</a>
+        <small>Se abre WhatsApp. Mes a mes, consultanos.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO: un solo plan; mes a mes o pagando el año; Fundadores a la mitad el primer año. -->
   <section id="precio">
     <div class="wrap">
       <p class="eyebrow aparece">Precio</p>
-      <h2 class="aparece">Simple y predecible.</h2>
+      <h2 class="aparece">Un solo plan. Todo incluido.</h2>
+      <p class="lead aparece">
+        Reservas, caja, socios, profes, academia, torneos, la App del club y Sensei. Canchas, socios
+        y usuarios sin límite. Menos que dos alquileres de cancha por mes.
+      </p>
       <div class="price aparece">
         <div class="price-card">
-          <h3>Suscripción mensual</h3>
-          <p>Un abono mensual por club, a precio fijo. Sin sorpresas a fin de mes.</p>
+          <h3>Mes a mes</h3>
+          <p class="monto"><b>{pesos(OFERTA.lista.mensual)}</b> por mes</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.mensual)}</s> <b>{pesos(OFERTA.fundador.mensual)}</b> por mes el primer año</p>
           <ul class="lista">
-            <li>Canchas, socios y usuarios sin límite</li>
-            <li>Panel completo con las seis respuestas</li>
-            <li>Reservas, caja, socios, profesores, academia y torneos</li>
-            <li>Exportación para el contador</li>
+            <li>{OFERTA.diasDePrueba} días gratis para probarlo, sin tarjeta</li>
+            <li>Lo cargás vos con el asistente, en minutos</li>
+            <li>Si no pagás al terminar la prueba, tus datos quedan guardados</li>
+            <li>¿Querés que carguemos tus datos? Consultanos</li>
+          </ul>
+          <a href={altaUrl} class="btn btn-primary" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
+        </div>
+        <div class="price-card seed">
+          <h3>Pagando el año</h3>
+          <p class="monto"><b>{pesos(OFERTA.lista.anual)}</b> por año · {porMes(OFERTA.lista.anual)} por mes</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.anual)}</s> <b>{pesos(OFERTA.fundador.anual)}</b> el primer año · {porMes(OFERTA.fundador.anual)} por mes</p>
+          <ul class="lista">
+            <li>El alta con tus datos, incluida</li>
+            <li>Precio congelado por 12 meses</li>
+            <li>Garantía de {OFERTA.diasDeGarantia} días: si no te sirve, te devolvemos todo</li>
             <li>Soporte directo por WhatsApp</li>
           </ul>
-          <a href={waitlistHref} class="btn btn-primary">Unirme a la lista de espera</a>
-        </div>
-        <div class="price-card seed" id="semilla">
-          <h3>Programa Clubes Semilla</h3>
-          <p>Un grupo reducido de clubes que nos acompaña desde el principio. Cupos limitados, de 3 a 20 canchas.</p>
-          <ul class="lista">
-            <li>Precio diferencial para siempre</li>
-            <li>Puesta en marcha en tu club, con nosotros al lado</li>
-            <li>Línea directa con el equipo que lo construye</li>
-            <li>Tu feedback define lo que se desarrolla después</li>
-            <li>Nadie arranca solo: te acompañamos las primeras semanas</li>
-          </ul>
-          <a href="/club-semilla" class="btn btn-primary">Quiero ser Club Semilla</a>
+          <a href={datosHref} class="btn btn-primary">Arrancá con tus datos</a>
         </div>
       </div>
+      <a href="/club-semilla" class="fundadores-banda aparece">
+        <span><b>Clubes Fundadores.</b> Los primeros {OFERTA.cuposFundador} clubes que pagan tienen la mitad el primer año. <span data-cupos>Lugares contados.</span></span>
+        <span class="ir">Ver Clubes Fundadores →</span>
+      </a>
+      <p class="sin-tarjeta aparece">Sin tarjeta ni débito automático: el pago se arregla por WhatsApp.</p>
     </div>
   </section>
 </Base>
