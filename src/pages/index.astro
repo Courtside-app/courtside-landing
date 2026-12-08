@@ -233,7 +233,11 @@ const estado: Record<string, string> = {
 
   <!-- PORTADA -->
   <header class="hero sobre-oscuro">
-    <div class="hero-media"><Foto nombre="portada" alt="Paletas y pelotas sobre una cancha de pádel azul" prioridad /></div>
+    <!-- Dos fotos que se alternan cada 6 s (pádel y tenis): que nadie lea «sólo pádel». -->
+    <div class="hero-media hero-alterna">
+      <Foto nombre="portada" alt="Paletas y pelotas sobre una cancha de pádel azul" prioridad />
+      <Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" />
+    </div>
     <div class="wrap">
       <a href="/club-semilla" class="pill"><b>Próximo lanzamiento</b> Programa Clubes Semilla abierto →</a>
       <p class="eyebrow">Tenis · Pádel · Gestión integral</p>
