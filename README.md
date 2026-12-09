@@ -29,6 +29,8 @@ npm run dev     # http://localhost:4321
 npm run build   # dist/
 ```
 
+Páginas (dic 2026, una por tema): `/` Inicio, `/funciones`, `/app-del-club`, `/precios`, `/club-semilla` (Clubes Fundadores; `/fundadores` redirige), `/nosotros`, `/contacto`, `/terminos`. La demo es un sitio aparte (`demoUrl`).
+
 Contacto, panel y API: `src/lib/contacto.ts`. Precios: `src/lib/oferta.ts`. Ver `CLAUDE.md` para las reglas de contenido.
 
 ## Deploy

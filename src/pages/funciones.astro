@@ -1,0 +1,177 @@
+---
+// Funciones: la gestión de todos los días y lo que el club descubre con esos
+// datos (el Panel). Las seis preguntas copian docs/strategy/README.md §7 del
+// admin: si cambia el Panel, cambian las dos.
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Llamado from '../components/Llamado.astro';
+---
+
+<Base
+  title="Funciones — RaketSense"
+  description="Reservas, caja, socios, canchas, profesores, academia y torneos en una sola herramienta, y un Panel que cada mañana te dice cómo viene el club."
+>
+  <style>
+    /* Panel de ejemplo: la lectura del día, en texto real. */
+    .verdict {
+      border: 1px solid var(--border); border-radius: 7px; background: var(--surface); overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); margin-top: 2rem;
+    }
+    .verdict-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.6rem 1rem; border-bottom: 1px solid var(--hair);
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .verdict-bar b { color: var(--ink2); font-weight: 600; }
+    .verdict-body { padding: 1.25rem 1rem 1rem; }
+    .verdict-body .eyebrow { margin-bottom: 0.4rem; }
+    .verdict-body h3 { font-family: var(--font-titulo); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: 0; line-height: 1.08; }
+    .verdict-body p { color: var(--ink2); margin-top: 0.35rem; font-size: 0.95rem; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); }
+    .kpi { padding: 0.9rem 1rem; border-right: 1px solid var(--hair); }
+    .kpi:last-child { border-right: 0; }
+    .kpi .k { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-family: var(--font-titulo); font-size: 2rem; font-weight: 700; letter-spacing: 0; line-height: 1.05; margin-top: 0.2rem; }
+    .kpi .d { font-size: 0.75rem; color: var(--muted); }
+    .kpi .pos { color: var(--pos); font-weight: 600; }
+    .todo { border-top: 1px solid var(--hair); }
+    .todo-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--hair); font-size: 0.9rem; }
+    .todo-row:last-child { border-bottom: 0; }
+    .todo-row small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .todo-row .act { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+    .preguntas-intro { margin-top: 3rem; }
+    @media (max-width: 640px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi:nth-child(2) { border-right: 0; }
+      .kpi:nth-child(-n + 2) { border-bottom: 1px solid var(--hair); }
+      .todo-row { flex-direction: column; gap: 0.3rem; }
+    }
+
+    .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-top: 1.5rem; }
+    .q { border-left: 2px solid var(--accent); padding-left: 1rem; }
+    .q b { display: block; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .q span { color: var(--ink2); font-size: 0.92rem; }
+    @media (max-width: 900px) { .questions { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .questions { grid-template-columns: 1fr; } }
+
+    /* Para quién: tres tarjetas con foto. */
+    .vida { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 2rem; }
+    .vida-card { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--surface); }
+    .vida-captura { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--hair); }
+    .vida-texto { padding: 1rem 1.1rem 1.15rem; }
+    .vida-texto b { display: block; font-family: var(--font-titulo); font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0; line-height: 1.05; }
+    .vida-texto span { font-size: 0.9rem; color: var(--ink2); }
+    @media (max-width: 760px) { .vida { grid-template-columns: 1fr; } }
+
+    .salto { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .salto a { font-size: 0.85rem; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; color: var(--ink2); text-decoration: none; background: rgba(255, 255, 255, 0.04); }
+    .salto a:hover { color: var(--ink); border-color: var(--ink2); }
+    section[id] { scroll-margin-top: 70px; }
+    .mas { margin-top: 1.25rem; }
+  </style>
+
+  <Encabezado
+    rotulo="Funciones"
+    bajada="Reservas, caja, socios, canchas, profes, academia y torneos en una sola herramienta. Y con lo que el mostrador carga, un Panel que te dice cómo viene el club."
+    foto="tenis"
+    alt="Saque en una cancha de polvo de ladrillo, visto desde arriba"
+  >
+    Lo de todos los días, <span>y lo que te dice.</span>
+    <nav class="salto" slot="acciones" aria-label="En esta página">
+      <a href="#gestion">Gestión</a><a href="#inteligencia">Inteligencia</a><a href="#para-quien">Para quién</a>
+    </nav>
+  </Encabezado>
+
+  <!-- GESTIÓN -->
+  <section id="gestion" class="primera">
+    <div class="wrap">
+      <p class="eyebrow aparece">Gestión integral</p>
+      <h2 class="aparece">Sin cambiar cómo trabaja tu gente.</h2>
+      <p class="lead aparece">
+        Lo que entra por WhatsApp, por el mostrador o desde la App del club queda en la misma grilla, y de
+        ahí sale todo lo demás.
+      </p>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">Reservas</span><h3>Grilla por cancha y hora</h3><p>Eventuales, fijos semanales, clases y academia en la misma grilla. Sin doble reserva: lo garantiza la base, no la memoria del mostrador.</p></div>
+        <div class="cell"><span class="tag">Caja</span><h3>Apertura, cobros, arqueo y cierre Z</h3><p>Efectivo, transferencia, tarjeta o cuenta corriente. Cada peso queda en un libro que no se edita: se revierte.</p></div>
+        <div class="cell"><span class="tag">Socios</span><h3>Padrón, categorías y precios diferenciales</h3><p>Socio, abonado, cliente. Responsable de pago por familia, carnet al día, cuenta corriente.</p></div>
+        <div class="cell"><span class="tag">Canchas</span><h3>Tarifas por franja y mantenimiento</h3><p>Precio por categoría y horario. Tareas de mantenimiento con costo, que entran al resultado del club.</p></div>
+        <div class="cell"><span class="tag">Profesores y academia</span><h3>Clases, grupos y cuotas</h3><p>Disponibilidad, clases particulares, grupos por edad y nivel con cuota mensual. Lo que cobra el club y lo que le paga al profe.</p></div>
+        <div class="cell"><span class="tag">Torneos</span><h3>Inscripción, cuadro y programación</h3><p>Eliminación o round robin. Cada partido programado ocupa la cancha de verdad, y la inscripción se cobra en caja.</p></div>
+      </div>
+      <p class="aparece mas"><a href="/app-del-club" class="ir-a">Y tus clientes reservan desde el celular: la App del club →</a></p>
+    </div>
+  </section>
+
+  <!-- INTELIGENCIA: lo que el club descubre con sus propios datos. Sin promesas de funciones de IA. -->
+  <section id="inteligencia">
+    <div class="wrap">
+      <p class="eyebrow aparece">Y además, inteligencia</p>
+      <h2 class="aparece">Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.</h2>
+      <p class="lead aparece">
+        Todo lo que el mostrador carga se convierte en una lectura del club. Cada mañana, el panel te
+        dice cómo viene el mes y dónde está la próxima oportunidad. Pensado desde el primer día para
+        trabajar con inteligencia artificial sobre los datos reales de tu club.
+      </p>
+
+      <div class="verdict aparece" aria-label="Ejemplo del panel de Las Tipas Pádel, un club de ejemplo">
+        <div class="verdict-bar">
+          <span><b>Panel</b> · Las Tipas Pádel</span>
+          <span>Noviembre · actualizado 08:10</span>
+        </div>
+        <div class="verdict-body">
+          <p class="eyebrow">Cómo va el club</p>
+          <h3>Noviembre viene 14% arriba: los martes y jueves a la noche ya se llenan.</h3>
+          <p>Una de cada cinco reservas ya entra por la App del club. La academia suma un grupo nuevo.</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Cobrado</div><div class="v">$ 12,2 M</div><div class="d"><span class="pos">↑ 14%</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Ocupación</div><div class="v">72%</div><div class="d"><span class="pos">↑ 4 pts</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Gente activa</div><div class="v">318</div><div class="d"><span class="pos">↑ 22</span> vs octubre</div></div>
+          <div class="kpi"><div class="k">Resultado</div><div class="v">$ 4,6 M</div><div class="d">margen 38%</div></div>
+        </div>
+        <div class="todo">
+          <div class="todo-row"><div>Sábado de 9 a 12 con 3 canchas libres<small>La mañana del fin de semana es la que más lugar tiene.</small></div><span class="act">Armar una clínica →</span></div>
+          <div class="todo-row"><div>12 clientes nuevos este mes<small>Entraron por la App del club.</small></div><span class="act">Ver quiénes →</span></div>
+          <div class="todo-row"><div>Sub-14 de los jueves con 3 lugares<small>El grupo de las 18:30 tiene lista para crecer.</small></div><span class="act">Ver grupo →</span></div>
+        </div>
+      </div>
+
+      <p class="lead preguntas-intro aparece">Seis preguntas que hoy contestás a ojo, respondidas con lo que el mostrador carga todos los días.</p>
+      <div class="questions">
+        <div class="q aparece"><b>¿De dónde viene la plata?</b><span>Ingresos por fuente: alquiler, academia, buffet, torneos. Cuál crece y cuál se cae.</span></div>
+        <div class="q aparece t1"><b>¿Cuándo tengo las canchas vacías?</b><span>Ocupación por día y hora. La franja muerta del martes, con nombre y apellido.</span></div>
+        <div class="q aparece t2"><b>¿Gané o perdí este mes?</b><span>Ingresos contra egresos, con costos reales de profesores y buffet, no facturación bruta.</span></div>
+        <div class="q aparece"><b>¿Quién dejó de venir?</b><span>Socios en riesgo antes de que se vayan del todo. Retención es plata.</span></div>
+        <div class="q aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, clases y grupos por profesor, mes a mes. Datos para que cada profe llene su agenda.</span></div>
+        <div class="q aparece t2"><b>¿Cómo vienen los cobros?</b><span>Cuenta corriente por familia, saldos claros y cobro directo desde la caja.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section id="para-quien">
+    <div class="wrap">
+      <p class="eyebrow aparece">Para clubes de raqueta</p>
+      <h2 class="aparece">Tenis, pádel o los dos.</h2>
+      <p class="lead aparece">Clubes de 3 a 20 canchas, con o sin academia. Turnos de una hora o de hora y media, socios o clientes: se ajusta a cómo funciona tu club.</p>
+      <div class="vida">
+        <div class="vida-card aparece">
+          <div class="vida-captura"><Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" /></div>
+          <div class="vida-texto"><b>Tenis</b><span>Turnos fijos, socios de toda la vida y canchas que hay que cuidar.</span></div>
+        </div>
+        <div class="vida-card aparece t1">
+          <div class="vida-captura"><Foto nombre="padel" alt="Paletas y pelotas sobre una cancha de pádel azul" variante="padel" /></div>
+          <div class="vida-texto"><b>Pádel</b><span>Turnos de hora y media, noches llenas y mañanas por llenar.</span></div>
+        </div>
+        <div class="vida-card aparece t2">
+          <div class="vida-captura"><Foto nombre="academia" alt="Una mano saca una pelota del canasto de la clase" /></div>
+          <div class="vida-texto"><b>Academia</b><span>Grupos por edad y nivel, cuotas al día y profes con la agenda completa.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Llamado />
+</Base>

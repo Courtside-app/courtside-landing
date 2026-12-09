@@ -1,0 +1,187 @@
+---
+// Precios: un solo plan, mes a mes o pagando el año; Clubes Fundadores a la
+// mitad el primer año; el alta con tus datos. Todo número sale de oferta.ts.
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Llamado from '../components/Llamado.astro';
+import { altaUrl } from '../lib/contacto';
+import { OFERTA, pesos, porMes } from '../lib/oferta';
+
+const preguntas = [
+  {
+    p: `¿Qué pasa cuando terminan los ${OFERTA.diasDePrueba} días?`,
+    r: 'Si no pagaste, tu club queda en sólo lectura: ves todo, pero no cargás nada nuevo. Tus datos quedan guardados, y cuando pagás sigue todo como estaba.',
+  },
+  {
+    p: '¿Cómo se paga?',
+    r: 'Sin tarjeta ni débito automático. Nos escribís por WhatsApp y te pasamos los datos para el pago, mes a mes o el año entero.',
+  },
+  {
+    p: '¿Cómo funciona la garantía?',
+    r: `Es del plan anual: si en los primeros ${OFERTA.diasDeGarantia} días ves que no te sirve, nos avisás y te devolvemos todo lo pagado.`,
+  },
+  {
+    p: '¿Qué pasa después del primer año como Club Fundador?',
+    r: 'Seguís con el precio de lista del plan que elijas. La mitad es para el primer año de los primeros clubes que pagan.',
+  },
+  {
+    p: '¿Hay límite de canchas, socios o usuarios?',
+    r: 'No. El plan es por club: todas tus canchas, todos tus socios y todas las personas de tu equipo que lo usen.',
+  },
+  {
+    p: '¿Y si ya tengo todo en planillas o en otro sistema?',
+    r: 'Pagando el año, lo cargamos nosotros: clientes, turnos fijos, academia, precios y hasta 12 meses de historial. Mes a mes, consultanos.',
+  },
+];
+---
+
+<Base
+  title="Precios — RaketSense"
+  description={`Un solo plan con todo incluido: ${pesos(OFERTA.lista.mensual)} por mes o ${pesos(OFERTA.lista.anual)} el año. ${OFERTA.diasDePrueba} días gratis, sin tarjeta. Los Clubes Fundadores pagan la mitad el primer año.`}
+>
+  <style>
+    .price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    .price-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 1.75rem; }
+    .price-card.anual { border-color: var(--accent); background: var(--accent-soft); }
+    .price-card h2 { font-family: var(--font); text-transform: none; font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5rem; }
+    .price-card .marca { align-self: flex-start; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sobre-accent); background: var(--accent); border-radius: 4px; padding: 0.15rem 0.45rem; margin-bottom: 0.75rem; }
+    .price-card p { color: var(--ink2); font-size: 0.95rem; }
+    .price-card .monto b { display: block; font-family: var(--font-titulo); font-size: 2.8rem; font-weight: 700; color: var(--ink); line-height: 1.05; }
+    .price-card .fundador { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--hair); font-size: 0.88rem; }
+    .price-card .fundador b { color: var(--accent-ink); }
+    .price-card .lista { margin: 1.25rem 0 1.5rem; }
+    .price-card .btn { margin-top: auto; align-self: flex-start; }
+    @media (max-width: 760px) { .price { grid-template-columns: 1fr; } }
+    .incluye { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.5rem; align-items: baseline; padding: 1.25rem; border: 1px solid var(--border); border-radius: 9px; }
+    .incluye h3 { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .incluye p { color: var(--ink2); font-size: 0.95rem; }
+    @media (max-width: 640px) { .incluye { grid-template-columns: 1fr; } }
+    .fundadores-banda {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
+      margin-top: 14px; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 9px;
+      text-decoration: none; color: var(--ink2); font-size: 0.95rem; transition: border-color 150ms;
+    }
+    .fundadores-banda:hover { border-color: var(--accent); }
+    .fundadores-banda b { color: var(--ink); }
+    .fundadores-banda .ir-a { white-space: nowrap; }
+
+    /* Alta con tus datos: pasos a la izquierda, qué cargamos a la derecha. */
+    .datos-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: start; }
+    .datos-grid .steps { grid-template-columns: 1fr; gap: 1.25rem; }
+    .caja-datos { display: grid; gap: 1rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 1.5rem; }
+    .caja-datos h3 { font-size: 1.1rem; }
+    .caja-datos .incluida { color: var(--ink2); font-size: 0.92rem; }
+    .caja-datos .incluida b { color: var(--ink); }
+    .caja-datos .btn { justify-self: start; }
+    @media (max-width: 860px) { .datos-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* Preguntas frecuentes: <details>, se abren sin JavaScript. */
+    .faq { margin-top: 1.5rem; border-top: 1px solid var(--hair); max-width: 800px; }
+    .faq details { border-bottom: 1px solid var(--hair); }
+    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 600; font-size: 1.02rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--accent-ink); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { color: var(--ink2); padding: 0 0 1.2rem; max-width: 65ch; }
+    section[id] { scroll-margin-top: 70px; }
+  </style>
+
+  <Encabezado
+    rotulo="Precios"
+    bajada="Reservas, caja, socios, profes, academia, torneos, la App del club y Sensei. Canchas, socios y usuarios sin límite. Menos que dos alquileres de cancha por mes."
+    foto="portada"
+    alt="Paletas y pelotas sobre una cancha de pádel azul"
+    variante="padel"
+  >
+    Un solo plan. <span>Todo incluido.</span>
+  </Encabezado>
+
+  <section class="primera">
+    <div class="wrap">
+      <div class="price aparece">
+        <div class="price-card">
+          <h2>Mes a mes</h2>
+          <p class="monto"><b>{pesos(OFERTA.lista.mensual)}</b> por mes</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.mensual)}</s> <b>{pesos(OFERTA.fundador.mensual)}</b> por mes el primer año</p>
+          <ul class="lista">
+            <li>{OFERTA.diasDePrueba} días gratis para probarlo, sin tarjeta</li>
+            <li>Lo cargás vos con el asistente, en minutos</li>
+            <li>Dejás cuando quieras</li>
+            <li>Soporte directo por WhatsApp</li>
+          </ul>
+          <a href={altaUrl} class="btn btn-primary" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
+        </div>
+        <div class="price-card anual">
+          <span class="marca">Conviene</span>
+          <h2>Pagando el año</h2>
+          <p class="monto"><b>{pesos(OFERTA.lista.anual)}</b> por año · {porMes(OFERTA.lista.anual)} por mes</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.anual)}</s> <b>{pesos(OFERTA.fundador.anual)}</b> el primer año · {porMes(OFERTA.fundador.anual)} por mes</p>
+          <ul class="lista">
+            <li>El alta con tus datos, incluida</li>
+            <li>Precio congelado por 12 meses</li>
+            <li>Garantía de {OFERTA.diasDeGarantia} días: si no te sirve, te devolvemos todo</li>
+            <li>Soporte directo por WhatsApp</li>
+          </ul>
+          <a href="/contacto" class="btn btn-primary">Arrancá con tus datos</a>
+        </div>
+      </div>
+      <div class="incluye aparece">
+        <h3>Los dos incluyen</h3>
+        <p>Reservas, caja, socios, canchas, profesores, academia, torneos, la App del club, el Panel y Sensei. Sin límite de canchas, socios ni usuarios.</p>
+      </div>
+      <a href="/club-semilla" class="fundadores-banda aparece">
+        <span><b>Clubes Fundadores.</b> Los primeros {OFERTA.cuposFundador} clubes que pagan tienen la mitad el primer año. <span data-cupos>Lugares contados.</span></span>
+        <span class="ir-a">Conocé los beneficios →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ALTA CON TUS DATOS -->
+  <section id="con-tus-datos">
+    <div class="wrap datos-grid">
+      <div>
+        <p class="eyebrow aparece">Alta con tus datos</p>
+        <h2 class="aparece">Arrancá con tus datos.</h2>
+        <p class="lead aparece">
+          ¿Tu club ya funciona con planillas, otro sistema o un cuaderno? Nos pasás lo que tengas y
+          entrás con tu club cargado, en menos de 30 días.
+        </p>
+        <div class="steps aparece">
+          <div class="step"><h3>Nos pasás tus planillas</h3><p>Como estén: Excel, Google, el sistema que uses hoy.</p></div>
+          <div class="step"><h3>Las cargamos nosotros</h3><p>Ordenamos los datos y te consultamos lo que no se entienda.</p></div>
+          <div class="step"><h3>Entrás y ves tu club</h3><p>Con tu historia adentro, el Panel arranca comparando desde el primer día.</p></div>
+        </div>
+      </div>
+      <div class="caja-datos aparece t1">
+        <h3>Qué cargamos</h3>
+        <ul class="lista">
+          <li>Clientes y socios, con su categoría</li>
+          <li>Turnos fijos</li>
+          <li>Grupos de academia y sus alumnos</li>
+          <li>Precios por cancha y horario</li>
+          <li>Historial de reservas y cobros, hasta 12 meses</li>
+        </ul>
+        <p class="incluida"><b>Incluida en el plan anual.</b> Mes a mes, consultanos.</p>
+        <a href="/contacto" class="btn btn-primary">Contanos de tu club</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas">
+    <div class="wrap">
+      <p class="eyebrow aparece">Preguntas frecuentes</p>
+      <h2 class="aparece">Lo que nos preguntan.</h2>
+      <div class="faq aparece">
+        {preguntas.map((q) => (
+          <details>
+            <summary>{q.p}</summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Llamado />
+</Base>

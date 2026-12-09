@@ -1,0 +1,25 @@
+---
+// Encabezado de una página interna: foto de fondo con el velo azul de la
+// portada, rótulo, título (en el slot, con un <span> en lima si hace falta) y
+// bajada. Botones opcionales en el slot `acciones`.
+import Foto from './Foto.astro';
+
+interface Props {
+  rotulo: string;
+  bajada: string;
+  foto: string;
+  alt: string;
+  variante?: 'polvo' | 'padel';
+}
+const { rotulo, bajada, foto, alt, variante } = Astro.props;
+---
+
+<header class="hero pagina sobre-oscuro">
+  <div class="hero-media"><Foto nombre={foto} alt={alt} variante={variante} prioridad /></div>
+  <div class="wrap">
+    <p class="eyebrow">{rotulo}</p>
+    <h1><slot /></h1>
+    <p class="lead">{bajada}</p>
+    {Astro.slots.has('acciones') && <div class="hero-actions"><slot name="acciones" /></div>}
+  </div>
+</header>

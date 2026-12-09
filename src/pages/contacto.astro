@@ -1,0 +1,121 @@
+---
+// Contacto: el formulario arma el mensaje y abre WhatsApp (no guarda nada).
+// Todo «Arrancá con tus datos» llega acá. `?motivo=fundador` (desde la página
+// de Clubes Fundadores) deja elegido ese motivo.
+import Base from '../layouts/Base.astro';
+import { altaUrl, contactEmail, contactWhatsApp, demoUrl, helloHref } from '../lib/contacto';
+import { OFERTA } from '../lib/oferta';
+
+const motivos = [
+  { valor: 'datos', texto: 'Arrancar con mis datos', mensaje: 'Hola, quiero arrancar RaketSense con mis datos.' },
+  { valor: 'fundador', texto: 'Ser Club Fundador', mensaje: 'Hola, quiero que mi club sea Club Fundador de RaketSense.' },
+  { valor: 'consulta', texto: 'Hacer una consulta', mensaje: 'Hola, tengo una consulta sobre RaketSense.' },
+];
+---
+
+<Base
+  title="Contacto — RaketSense"
+  description="Contanos de tu club y te escribimos para ver qué tenés y cómo lo cargamos. Por WhatsApp o por mail."
+>
+  <style>
+    .contacto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; padding-top: 1rem; }
+    .contacto h1 { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.95; margin-bottom: 1rem; }
+    .contacto h1 span { color: var(--accent); }
+    .contacto .lead { margin-bottom: 1.5rem; }
+    .otros { margin-top: 2rem; display: grid; gap: 0.75rem; }
+    .otro { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 7px; text-decoration: none; color: var(--ink2); transition: border-color 150ms; }
+    .otro:hover { border-color: var(--accent); }
+    .otro b { color: var(--ink); min-width: 6.5rem; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; border: 1px solid var(--border); border-radius: 9px; padding: 1.5rem; background: var(--surface); }
+    form .ancho { grid-column: 1 / -1; }
+    label { display: grid; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; color: var(--ink2); }
+    input, select {
+      font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.75rem; width: 100%;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    form .btn { justify-content: center; }
+    form small { color: var(--muted); font-size: 0.8rem; }
+    @media (max-width: 860px) { .contacto { grid-template-columns: 1fr; gap: 2rem; } }
+    @media (max-width: 480px) { form { grid-template-columns: 1fr; } }
+  </style>
+
+  <section class="primera">
+    <div class="wrap contacto">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h1>Contanos <span>de tu club.</span></h1>
+        <p class="lead">
+          Con cinco datos alcanza. Te escribimos para ver qué tenés y cómo lo cargamos.
+        </p>
+        <ul class="lista">
+          <li>Sin compromiso y sin tarjeta</li>
+          <li>Hablás con quien lo construye</li>
+          <li>Si no es para tu club, te lo decimos</li>
+        </ul>
+        <div class="otros">
+          <a href={helloHref} class="otro"><b>WhatsApp</b><span>Escribinos directo</span></a>
+          <a href={`mailto:${contactEmail}`} class="otro"><b>Mail</b><span>{contactEmail}</span></a>
+          <a href={altaUrl} class="otro" data-alta><b>Probalo solo</b><span>{OFERTA.diasDePrueba} días gratis, sin tarjeta</span></a>
+          <a href={demoUrl} class="otro"><b>Demo</b><span>Un club de ejemplo, sin registrarte</span></a>
+        </div>
+      </div>
+      <form id="form-contacto" data-whatsapp={contactWhatsApp} data-mail={contactEmail}>
+        <label class="ancho">Quiero
+          <select name="motivo">
+            {motivos.map((m) => <option value={m.valor} data-mensaje={m.mensaje}>{m.texto}</option>)}
+          </select>
+        </label>
+        <label>Tu nombre<input name="nombre" autocomplete="name" required /></label>
+        <label>Tu club<input name="club" autocomplete="organization" required /></label>
+        <label>Ciudad<input name="ciudad" autocomplete="address-level2" /></label>
+        <label>Canchas<input name="canchas" type="number" min="1" max="60" inputmode="numeric" /></label>
+        <label>Deporte
+          <select name="deporte">
+            <option>Tenis</option>
+            <option>Pádel</option>
+            <option>Tenis y pádel</option>
+          </select>
+        </label>
+        <label>¿Dónde tenés tus datos hoy?
+          <select name="datos">
+            <option>Planillas (Excel o Google)</option>
+            <option>Otro sistema de reservas</option>
+            <option>Cuaderno o WhatsApp</option>
+            <option>Arranco de cero</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg ancho">Enviar por WhatsApp</button>
+        <small class="ancho">Se abre WhatsApp con el mensaje armado; lo mandás vos. No guardamos nada en esta página.</small>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('form-contacto');
+      if (!f) return;
+      var motivo = f.elements.namedItem('motivo');
+      var pedido = new URLSearchParams(location.search).get('motivo');
+      if (pedido && motivo.querySelector('option[value="' + pedido.replace(/[^a-z]/g, '') + '"]')) motivo.value = pedido;
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var d = new FormData(f);
+        var v = function (k) { return String(d.get(k) || '').trim(); };
+        var lineas = [motivo.selectedOptions[0].dataset.mensaje, ''];
+        lineas.push('Nombre: ' + v('nombre'));
+        lineas.push('Club: ' + v('club'));
+        if (v('ciudad')) lineas.push('Ciudad: ' + v('ciudad'));
+        if (v('canchas')) lineas.push('Canchas: ' + v('canchas'));
+        lineas.push('Deporte: ' + v('deporte'));
+        lineas.push('Mis datos hoy: ' + v('datos'));
+        var texto = lineas.join('\n');
+        var wa = f.dataset.whatsapp;
+        var destino = wa
+          ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(texto)
+          : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Contacto desde raketsense.com') + '&body=' + encodeURIComponent(texto);
+        window.open(destino, '_blank', 'noopener');
+      });
+    })();
+  </script>
+</Base>

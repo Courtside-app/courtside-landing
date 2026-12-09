@@ -4,7 +4,7 @@
 // primer año. El contador sale del backend (`[data-cupos]`, script de Base).
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import { altaUrl, contactEmail, contactWhatsApp, demoUrl } from '../lib/contacto';
+import { altaUrl, demoUrl } from '../lib/contacto';
 import { OFERTA, pesos, porMes } from '../lib/oferta';
 ---
 
@@ -23,8 +23,8 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
     .precios { width: 100%; border-collapse: collapse; margin-bottom: 1.1rem; font-size: 0.95rem; }
     .precios th, .precios td { text-align: left; padding: 0.55rem 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
     .precios th { font-weight: 500; color: var(--ink2); padding-right: 1rem; }
-    .precios td b { display: block; font-family: var(--font-titulo); font-size: 1.6rem; line-height: 1.05; color: var(--accent-ink); }
-    .precios td small { color: var(--muted); font-size: 0.8rem; }
+    .precios .precio { display: block; font-family: var(--font-titulo); font-size: 1.6rem; font-weight: 700; line-height: 1.05; color: var(--accent-ink); }
+    .precios .nota { display: block; color: var(--muted); font-size: 0.8rem; }
 
     .preguntas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; margin-top: 2rem; }
     .preguntas div { border-left: 2px solid var(--accent); padding-left: 0.9rem; }
@@ -32,35 +32,21 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
     .preguntas span { color: var(--ink2); font-size: 0.9rem; }
     @media (max-width: 760px) { .preguntas { grid-template-columns: 1fr; } }
 
-    /* Formulario: arma el mensaje y abre WhatsApp. No guarda nada. */
-    .contacto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
-    .contacto .lead { margin: 0.5rem 0 1.25rem; }
-    form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; border: 1px solid var(--border); border-radius: 9px; padding: 1.5rem; background: var(--surface); }
-    form .ancho { grid-column: 1 / -1; }
-    label { display: grid; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; color: var(--ink2); }
-    input, select {
-      font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
-      border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.75rem; width: 100%;
-    }
-    input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-    form .btn { justify-content: center; }
-    form small { color: var(--muted); font-size: 0.8rem; }
-    @media (max-width: 860px) { .contacto { grid-template-columns: 1fr; gap: 2rem; } }
-    @media (max-width: 480px) { form { grid-template-columns: 1fr; } }
   </style>
 
   <header class="hero hero-corta sobre-oscuro">
     <div class="hero-media"><Foto nombre="semilla" alt="Club de tenis y pádel al atardecer" prioridad /></div>
     <div class="wrap">
       <p class="eyebrow">Clubes Fundadores</p>
-      <h1>Los primeros {OFERTA.cuposFundador} clubes <span>pagan la mitad.</span></h1>
+      <h1>Crecé con RaketSense <span>desde el primer día.</span></h1>
       <p class="lead">
-        La mitad el primer año, mes a mes o pagando el año, y línea directa con quien construye
-        RaketSense. A cambio, que lo uses de verdad y nos digas qué anda y qué no.
+        Los primeros {OFERTA.cuposFundador} clubes que pagan tienen la mitad del precio el primer año, línea
+        directa con quien construye RaketSense y voz en lo que viene. A cambio, que lo uses de verdad y nos
+        digas qué anda y qué no.
       </p>
       <div class="hero-actions">
         <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
-        <a href="#contacto" class="btn btn-lg">Arrancá con tus datos</a>
+        <a href="/contacto?motivo=fundador" class="btn btn-lg">Arrancá con tus datos</a>
       </div>
       <p class="hero-note"><span data-cupos>Lugares contados.</span> El lugar es del club que paga primero.</p>
     </div>
@@ -74,14 +60,16 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
         <div class="caja destacada aparece">
           <h3>Qué recibe tu club</h3>
           <table class="precios">
+            <tbody>
             <tr>
               <th scope="row">Mes a mes</th>
-              <td><b>{pesos(OFERTA.fundador.mensual)}</b><small>por mes el primer año · antes <s class="antes">{pesos(OFERTA.lista.mensual)}</s></small></td>
+              <td><span class="precio">{pesos(OFERTA.fundador.mensual)}</span><span class="nota">por mes el primer año · antes <del class="antes">{pesos(OFERTA.lista.mensual)}</del></span></td>
             </tr>
             <tr>
               <th scope="row">Pagando el año</th>
-              <td><b>{pesos(OFERTA.fundador.anual)}</b><small>{porMes(OFERTA.fundador.anual)} por mes · antes <s class="antes">{pesos(OFERTA.lista.anual)}</s></small></td>
+              <td><span class="precio">{pesos(OFERTA.fundador.anual)}</span><span class="nota">{porMes(OFERTA.fundador.anual)} por mes · antes <del class="antes">{pesos(OFERTA.lista.anual)}</del></span></td>
             </tr>
+            </tbody>
           </table>
           <ul class="lista">
             <li>Pagando el año, el alta con tus datos incluida</li>
@@ -131,69 +119,19 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
     </div>
   </section>
 
-  <section id="contacto">
-    <div class="wrap contacto">
-      <div>
-        <p class="eyebrow aparece">Arrancá con tus datos</p>
-        <h2 class="aparece">Contanos de tu club.</h2>
-        <p class="lead aparece">
-          Con cinco datos alcanza. Te escribimos para ver qué tenés y cómo lo cargamos.
-        </p>
-        <ul class="lista aparece">
-          <li>Sin compromiso y sin tarjeta</li>
-          <li>Hablás con quien lo construye</li>
-          <li>Si no es para tu club, te lo decimos</li>
-        </ul>
-        <p class="lead aparece">¿Preferís arrancar solo? <a href={altaUrl} data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>. ¿Verlo antes? <a href={demoUrl}>Mirá la demo</a>.</p>
+  <section id="contacto" class="llamado">
+    <div class="wrap">
+      <p class="eyebrow aparece">Sumate</p>
+      <h2 class="aparece">Quiero ser Club Fundador.</h2>
+      <p class="lead aparece">
+        Contanos de tu club en cinco datos y te escribimos para ver qué tenés y cómo lo cargamos. O
+        arrancá solo ahora: el lugar se confirma cuando pagás.
+      </p>
+      <div class="hero-actions aparece">
+        <a href="/contacto?motivo=fundador" class="btn btn-primary btn-lg">Contanos de tu club</a>
+        <a href={altaUrl} class="btn btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
       </div>
-      <form id="form-fundador" class="aparece t1" data-whatsapp={contactWhatsApp} data-mail={contactEmail}>
-        <label>Tu nombre<input name="nombre" autocomplete="name" required /></label>
-        <label>Tu club<input name="club" autocomplete="organization" required /></label>
-        <label>Ciudad<input name="ciudad" autocomplete="address-level2" /></label>
-        <label>Canchas<input name="canchas" type="number" min="1" max="60" inputmode="numeric" /></label>
-        <label>Deporte
-          <select name="deporte">
-            <option>Tenis</option>
-            <option>Pádel</option>
-            <option>Tenis y pádel</option>
-          </select>
-        </label>
-        <label>¿Dónde tenés tus datos hoy?
-          <select name="datos">
-            <option>Planillas (Excel o Google)</option>
-            <option>Otro sistema de reservas</option>
-            <option>Cuaderno o WhatsApp</option>
-            <option>Arranco de cero</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn-primary btn-lg ancho">Enviar por WhatsApp</button>
-        <small class="ancho">Se abre WhatsApp con el mensaje armado; lo mandás vos. No guardamos nada en esta página.</small>
-      </form>
+      <p class="hero-note aparece"><span data-cupos>Lugares contados.</span> ¿Querés verlo antes? <a href={demoUrl}>Mirá la demo</a>.</p>
     </div>
   </section>
-
-  <script is:inline>
-    (function () {
-      var f = document.getElementById('form-fundador');
-      if (!f) return;
-      f.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var d = new FormData(f);
-        var v = function (k) { return String(d.get(k) || '').trim(); };
-        var lineas = ['Hola, quiero arrancar RaketSense con mis datos y ser Club Fundador.', ''];
-        lineas.push('Nombre: ' + v('nombre'));
-        lineas.push('Club: ' + v('club'));
-        if (v('ciudad')) lineas.push('Ciudad: ' + v('ciudad'));
-        if (v('canchas')) lineas.push('Canchas: ' + v('canchas'));
-        lineas.push('Deporte: ' + v('deporte'));
-        lineas.push('Mis datos hoy: ' + v('datos'));
-        var texto = lineas.join('\n');
-        var wa = f.dataset.whatsapp;
-        var destino = wa
-          ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(texto)
-          : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Clubes Fundadores') + '&body=' + encodeURIComponent(texto);
-        window.open(destino, '_blank', 'noopener');
-      });
-    })();
-  </script>
 </Base>

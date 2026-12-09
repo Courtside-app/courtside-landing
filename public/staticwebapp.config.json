@@ -1,4 +1,11 @@
 {
+  "routes": [
+    { "route": "/fundadores", "redirect": "/club-semilla", "statusCode": 301 },
+    { "route": "/clubes-fundadores", "redirect": "/club-semilla", "statusCode": 301 }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/404.html", "statusCode": 404 }
+  },
   "mimeTypes": {
     ".mp4": "video/mp4"
   }

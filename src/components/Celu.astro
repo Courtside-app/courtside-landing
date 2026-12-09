@@ -1,0 +1,73 @@
+---
+// La App del club en un celular, dibujada en HTML (texto, no captura): se lee
+// a 390 px. `chico` = la versión de la portada, al costado de la grilla (sólo
+// en pantallas anchas); sin `chico`, la completa, con el pedido esperando.
+interface Props {
+  chico?: boolean;
+}
+const { chico = false } = Astro.props;
+---
+
+<figure class:list={['celu', { chico }]} aria-label="Ejemplo de la App del club en el celular">
+  <div class="celu-pantalla">
+    <div class="celu-cabeza"><small>App del club</small><b>Las Tipas Pádel</b></div>
+    {chico ? (
+      <div class="dias"><span>Hoy</span><span class="hoy">Vie 27</span><span>Sáb 28</span></div>
+      <div class="mini">
+        <span class="c"></span><span class="c">C1</span><span class="c">C2</span><span class="c">C3</span>
+        <span class="h">18:30</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="lib">Libre</span><span class="ocu"><span class="sr">Ocupada</span></span>
+        <span class="h">20:00</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="sel">Libre ✓</span><span class="lib">Libre</span>
+        <span class="h">21:30</span><span class="lib">Libre</span><span class="ocu"><span class="sr">Ocupada</span></span><span class="ocu"><span class="sr">Ocupada</span></span>
+      </div>
+      <div class="celu-boton">Pedir turno · 20:00</div>
+    ) : (
+      <div class="dias"><span>Hoy</span><span class="hoy">Vie 27</span><span>Sáb 28</span><span>Dom 29</span></div>
+      <div class="mini">
+        <span class="c"></span><span class="c">C1</span><span class="c">C2</span><span class="c">C3</span>
+        <span class="h">17:00</span><span class="lib">Libre</span><span class="ocu">Ocupada</span><span class="lib">Libre</span>
+        <span class="h">18:30</span><span class="ocu">Ocupada</span><span class="lib">Libre</span><span class="ocu">Ocupada</span>
+        <span class="h">20:00</span><span class="ocu">Ocupada</span><span class="sel">Libre ✓</span><span class="lib">Libre</span>
+        <span class="h">21:30</span><span class="lib">Libre</span><span class="ocu">Ocupada</span><span class="ocu">Ocupada</span>
+      </div>
+      <div class="celu-boton">Pedir turno · 20:00 · Cancha 2</div>
+      <div class="pedido"><b>Tu pedido · Cancha 2 · 20:00</b>Viernes 27 · esperando que el club lo confirme</div>
+    )}
+  </div>
+</figure>
+
+<style>
+  .celu {
+    width: min(300px, 100%); margin-inline: auto; border: 1px solid var(--border); border-radius: 28px;
+    background: var(--surface); padding: 12px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  }
+  .celu-pantalla { border-radius: 18px; background: var(--bg); border: 1px solid var(--hair); overflow: hidden; }
+  .celu-cabeza { padding: 0.9rem 1rem 0.6rem; }
+  .celu-cabeza small { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .celu-cabeza b { font-family: var(--font-titulo); font-size: 1.45rem; text-transform: uppercase; line-height: 1.05; }
+  .dias { display: flex; gap: 5px; padding: 0 1rem 0.7rem; border-bottom: 1px solid var(--hair); }
+  .dias span { flex: 1; text-align: center; font-size: 0.7rem; padding: 0.3rem 0; border: 1px solid var(--hair); border-radius: 5px; color: var(--ink2); white-space: nowrap; }
+  .dias .hoy { border-color: var(--ink2); color: var(--ink); font-weight: 600; }
+  .mini { display: grid; grid-template-columns: 2.6rem repeat(3, 1fr); gap: 4px; padding: 0.7rem 1rem; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+  .mini > span { display: grid; place-items: center; min-height: 30px; border-radius: 5px; }
+  .mini .c { min-height: 0; color: var(--muted); font-weight: 600; }
+  .mini .h { place-items: center start; color: var(--ink); font-weight: 600; }
+  .mini .ocu { background: var(--surface2); color: var(--muted); }
+  .mini .lib { border: 1px solid var(--border); color: var(--ink); }
+  .mini .sel { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+  .celu-boton { margin: 0.1rem 1rem 0.9rem; text-align: center; font-weight: 600; font-size: 0.85rem; padding: 0.6rem; border-radius: 6px; background: var(--accent); color: var(--sobre-accent); }
+  .pedido { margin: 0 1rem 1rem; padding: 0.65rem 0.75rem; border: 1px dashed var(--border); border-radius: 6px; font-size: 0.8rem; color: var(--ink2); }
+  .pedido b { display: block; color: var(--ink); font-size: 0.85rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* La chica va al costado de la grilla de la portada, sólo en pantallas anchas. */
+  .chico { display: none; }
+  @media (min-width: 1000px) {
+    .chico {
+      display: block; position: absolute; right: 0; top: -3rem; width: 232px; margin: 0;
+      border-radius: 26px; padding: 10px;
+    }
+    .chico .celu-cabeza b { font-size: 1.2rem; }
+    .chico .mini { grid-template-columns: 2.4rem repeat(3, 1fr); padding-inline: 0.75rem; }
+    .chico .dias { padding-inline: 0.75rem; }
+  }
+</style>

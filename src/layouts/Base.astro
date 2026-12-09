@@ -9,6 +9,18 @@ interface Props {
 }
 const { title, description, ogDescription = description } = Astro.props;
 const year = new Date().getFullYear();
+
+// La página en la que está la persona: se marca en la barra.
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonica = new URL(ruta, Astro.site).href;
+const actual = (href: string) => ruta === href;
+const secciones = [
+  { href: '/funciones', texto: 'Funciones' },
+  { href: '/app-del-club', texto: 'App del club' },
+  { href: '/precios', texto: 'Precios' },
+  { href: '/club-semilla', texto: 'Fundadores' },
+  { href: '/nosotros', texto: 'Nosotros' },
+];
 ---
 
 <html lang="es">
@@ -22,6 +34,12 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL('/img/demo.png', Astro.site).href} />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070e22" />
+    <link rel="canonical" href={canonica} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,11 +123,41 @@ const year = new Date().getFullYear();
       .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
       .logo img { width: 26px; height: 26px; }
       .logo .side { color: var(--accent); }
-      .nav-links { display: flex; gap: 1.25rem; align-items: center; font-size: 0.9rem; }
-      .nav-links a { text-decoration: none; color: var(--ink2); }
+      .nav-links { display: flex; gap: 1.4rem; align-items: center; font-size: 0.9rem; }
+      .nav-links a { text-decoration: none; color: var(--ink2); white-space: nowrap; }
       .nav-links a:hover { color: var(--ink); }
-      .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: var(--sobre-accent); }
-      @media (max-width: 760px) { .nav-links .hide-sm { display: none; } }
+      .nav-links a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); padding: 0.35rem 0; }
+      .nav-links .sep { width: 1px; height: 18px; background: var(--border); }
+      .nav-acciones { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
+      .nav-acciones > a:not(.btn) { text-decoration: none; color: var(--ink2); }
+      .nav-acciones > a:not(.btn):hover { color: var(--ink); }
+      .nav a.btn-primary, .nav a.btn-primary:hover { color: var(--sobre-accent); }
+
+      /* Menú del celular: un <details>, sin depender de JavaScript. */
+      .menu { display: none; position: static; }
+      .menu summary {
+        list-style: none; cursor: pointer; display: grid; place-items: center;
+        width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 6px; color: var(--ink);
+      }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu summary svg { width: 18px; height: 18px; }
+      .menu .cerrar { display: none; }
+      .menu[open] .abrir { display: none; }
+      .menu[open] .cerrar { display: block; }
+      .menu-panel {
+        position: absolute; left: 0; right: 0; top: 60px; padding: 0.5rem 16px 1.25rem;
+        background: var(--bg); border-bottom: 1px solid var(--hair); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45);
+        display: grid;
+      }
+      .menu-panel a { padding: 0.85rem 0; border-bottom: 1px solid var(--hair); text-decoration: none; color: var(--ink); font-size: 1.05rem; font-weight: 500; }
+      .menu-panel a[aria-current='page'] { color: var(--accent-ink); }
+      .menu-panel a.btn { margin-top: 1rem; justify-content: center; border-bottom: 1px solid var(--accent); }
+      @media (max-width: 1020px) {
+        .nav-links { display: none; }
+        .menu { display: block; }
+        .nav-acciones > .ingresar { display: none; }
+      }
+      @media (max-width: 380px) { .nav-acciones .btn { padding: 0.55rem 0.8rem; } .nav-acciones { gap: 0.6rem; } }
 
       .btn {
         display: inline-flex; align-items: center; gap: 0.4rem;
@@ -244,16 +292,39 @@ const year = new Date().getFullYear();
       @media (max-width: 560px) { .wa span { display: none; } .wa { padding: 0.8rem; } }
 
       /* ── PIE ─────────────────────────────────────────────── */
-      footer { border-top: 1px solid var(--hair); padding: 2rem 0 5rem; font-size: 0.85rem; color: var(--muted); }
-      .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-      .foot-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+      footer { border-top: 1px solid var(--hair); padding: 3rem 0 5.5rem; font-size: 0.88rem; color: var(--muted); }
+      .foot { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; }
+      .foot-marca p { margin-top: 0.75rem; max-width: 32ch; }
+      .foot h3 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+      .foot ul { list-style: none; display: grid; gap: 0.55rem; }
       footer a { color: var(--ink2); text-decoration: none; }
       footer a:hover { color: var(--ink); }
-      .foot-jugador { margin-top: 0.9rem; }
-      @media (max-width: 400px) { .nav-links { gap: 0.9rem; } .logo { font-size: 1rem; } }
+      .foot-pie { display: flex; justify-content: space-between; gap: 0.5rem 1.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hair); font-size: 0.8rem; }
+      @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot-marca { grid-column: 1 / -1; } }
+
+      /* ── ENCABEZADO DE PÁGINA INTERNA ────────────────────── */
+      .hero.pagina { padding: 4.5rem 0 4rem; }
+      .hero.pagina h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); max-width: 18ch; }
+      .hero.pagina .lead { margin-bottom: 0; }
+      .hero.pagina .hero-actions { margin-top: 2rem; }
+      @media (max-width: 640px) { .hero.pagina { padding: 3rem 0 3rem; } }
+
+      /* ── LLAMADO FINAL DE CADA PÁGINA ────────────────────── */
+      .llamado { text-align: center; }
+      .llamado h2 { margin: 0 auto 0.8rem; }
+      .llamado .lead { margin: 0 auto 2rem; }
+      .llamado .hero-actions { justify-content: center; }
+      .llamado .hero-note { margin-top: 1rem; }
+
+      /* Enlace con flecha («Ver precios →»). */
+      .ir-a { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+      .ir-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .hero-note a { color: var(--ink2); text-underline-offset: 3px; }
+      .hero-note a:hover { color: var(--ink); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
       /* Precio tachado (el de lista, al lado del de Fundadores). */
-      s.antes { color: var(--muted); text-decoration-thickness: 1.5px; }
+      s.antes, del.antes { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
     </style>
   </head>
 
@@ -264,31 +335,74 @@ const year = new Date().getFullYear();
           <img src="/logo-mark.svg" alt="" width="26" height="26" />
           <span>Raket<span class="side">Sense</span></span>
         </a>
-        <div class="nav-links">
-          <a href="/#gestion" class="hide-sm">Gestión</a>
-          <a href="/#app-del-club" class="hide-sm">App del club</a>
-          <a href="/#precio" class="hide-sm">Precio</a>
-          <a href="/club-semilla" class="hide-sm">Clubes Fundadores</a>
-          <a href={adminAppUrl}>Ingresar</a>
+        <div class="nav-links" aria-label="Secciones">
+          {secciones.map((s) => <a href={s.href} aria-current={actual(s.href) ? 'page' : undefined}>{s.texto}</a>)}
+          <a href={demoUrl}>Demo</a>
+        </div>
+        <div class="nav-acciones">
+          <a href={adminAppUrl} class="ingresar">Ingresar</a>
           <a href={altaUrl} class="btn btn-primary" data-alta>Probalo gratis</a>
+          <details class="menu">
+            <summary aria-label="Abrir el menú">
+              <svg class="abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <svg class="cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </summary>
+            <div class="menu-panel">
+              <a href="/" aria-current={ruta === '/' ? 'page' : undefined}>Inicio</a>
+              {secciones.map((s) => <a href={s.href} aria-current={actual(s.href) ? 'page' : undefined}>{s.texto}</a>)}
+              <a href={demoUrl}>Demo</a>
+              <a href="/contacto" aria-current={actual('/contacto') ? 'page' : undefined}>Contacto</a>
+              <a href={adminAppUrl}>Ingresar al panel</a>
+              <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis 14 días</a>
+            </div>
+          </details>
         </div>
       </div>
     </nav>
 
-    <slot />
+    <main>
+      <slot />
+    </main>
 
     <footer>
       <div class="wrap foot">
-        <span>© {year} RaketSense · Gestión integral para clubes de tenis y pádel</span>
-        <span class="foot-links">
-          <a href={demoUrl}>Demo</a>
-          <a href="/#precio">Precio</a>
-          <a href="/club-semilla">Clubes Fundadores</a>
-          <a href={terminosUrl}>Términos y privacidad</a>
-          <a href={adminAppUrl}>Ingresar al panel</a>
-        </span>
+        <div class="foot-marca">
+          <a href="/" class="logo">
+            <img src="/logo-mark.svg" alt="" width="26" height="26" />
+            <span>Raket<span class="side">Sense</span></span>
+          </a>
+          <p>Gestión integral para clubes de tenis y pádel. Hecho en Argentina, por gente de club.</p>
+        </div>
+        <div>
+          <h3>Producto</h3>
+          <ul>
+            <li><a href="/funciones">Funciones</a></li>
+            <li><a href="/app-del-club">App del club</a></li>
+            <li><a href="/precios">Precios</a></li>
+            <li><a href={demoUrl}>Demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>RaketSense</h3>
+          <ul>
+            <li><a href="/nosotros">Nosotros</a></li>
+            <li><a href="/club-semilla">Clubes Fundadores</a></li>
+            <li><a href="/contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tu club</h3>
+          <ul>
+            <li><a href={altaUrl} data-alta>Probalo gratis</a></li>
+            <li><a href={adminAppUrl}>Ingresar al panel</a></li>
+            <li><a href={terminosUrl}>Términos y privacidad</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="wrap foot-jugador">¿Jugás y querés reservar? Pedile el QR a tu club.</p>
+      <div class="wrap foot-pie">
+        <span>© {year} RaketSense</span>
+        <span>¿Jugás y querés reservar? Pedile el QR a tu club.</span>
+      </div>
     </footer>
 
     <a href={helloHref} class="wa" aria-label="Escribinos por WhatsApp">
@@ -309,6 +423,14 @@ const year = new Date().getFullYear();
           });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         els.forEach(function (e) { io.observe(e); });
+      })();
+
+      // Menú del celular: se cierra con Escape o tocando afuera.
+      (function () {
+        var menu = document.querySelector('.menu');
+        if (!menu) return;
+        document.addEventListener('click', function (ev) { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
       })();
 
       // De dónde viene la visita: `?ref=instagram` en el enlace que se publica
