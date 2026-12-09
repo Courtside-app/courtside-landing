@@ -1,6 +1,6 @@
 // ── Contacto y destinos ────────────────────────────────────────────────────
 // Dos entradas: «Probalo gratis» (el club se registra solo en el panel, 14 días
-// de prueba) y «Arrancá con tus datos» (nos escribe y cargamos su club).
+// de prueba) y «Arrancá con tus datos» (nos escribe y lo acompañamos a arrancar).
 //   contactWhatsApp: número en formato internacional sin "+"
 //   contactEmail:    casilla del proyecto en el dominio propio
 //   appUrl:          el panel. Por defecto producción; la vista previa de un PR
