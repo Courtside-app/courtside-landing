@@ -1,11 +1,11 @@
 ---
 // Precios: un solo plan, mes a mes o pagando el año; Clubes Fundadores a la
-// mitad el primer año; el alta con tus datos. Todo número sale de oferta.ts.
+// precio propio mientras sigan; el alta con tus datos. Todo número sale de oferta.ts.
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Llamado from '../components/Llamado.astro';
 import { altaUrl } from '../lib/contacto';
-import { OFERTA, pesos, porMes } from '../lib/oferta';
+import { OFERTA, pesos } from '../lib/oferta';
 
 const preguntas = [
   {
@@ -21,8 +21,12 @@ const preguntas = [
     r: `Es del plan anual: si en los primeros ${OFERTA.diasDeGarantia} días ves que no te sirve, nos avisás y te devolvemos todo lo pagado.`,
   },
   {
-    p: '¿Qué pasa después del primer año como Club Fundador?',
-    r: 'Seguís con el precio de lista del plan que elijas. La mitad es para el primer año de los primeros clubes que pagan.',
+    p: '¿El precio sube?',
+    r: 'Mes a mes, se ajusta por inflación, como cualquier sistema. Pagando el año, queda congelado los 12 meses.',
+  },
+  {
+    p: '¿El precio de Club Fundador vence?',
+    r: 'No. Es tu precio mientras sigas con RaketSense, y se ajusta por inflación igual que el de lista.',
   },
   {
     p: '¿Hay límite de canchas, socios o usuarios?',
@@ -37,7 +41,7 @@ const preguntas = [
 
 <Base
   title="Precios — RaketSense"
-  description={`Un solo plan con todo incluido: ${pesos(OFERTA.lista.mensual)} por mes o ${pesos(OFERTA.lista.anual)} el año. ${OFERTA.diasDePrueba} días gratis, sin tarjeta. Los Clubes Fundadores pagan la mitad el primer año.`}
+  description={`Un solo plan con todo incluido: ${pesos(OFERTA.lista.mensual)} por mes o ${pesos(OFERTA.lista.anual)} el año. ${OFERTA.diasDePrueba} días gratis, sin tarjeta. Los Clubes Fundadores pagan ${pesos(OFERTA.fundador.mensual)} por mes.`}
 >
   <style>
     .price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
@@ -102,10 +106,11 @@ const preguntas = [
         <div class="price-card">
           <h2>Mes a mes</h2>
           <p class="monto"><b>{pesos(OFERTA.lista.mensual)}</b> por mes</p>
-          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.mensual)}</s> <b>{pesos(OFERTA.fundador.mensual)}</b> por mes el primer año</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.mensual)}</s> <b>{pesos(OFERTA.fundador.mensual)}</b> por mes</p>
           <ul class="lista">
             <li>{OFERTA.diasDePrueba} días gratis para probarlo, sin tarjeta</li>
             <li>Lo cargás vos con el asistente, en minutos</li>
+            <li>Se ajusta por inflación</li>
             <li>Dejás cuando quieras</li>
             <li>Soporte directo por WhatsApp</li>
           </ul>
@@ -114,8 +119,8 @@ const preguntas = [
         <div class="price-card anual">
           <span class="marca">Conviene</span>
           <h2>Pagando el año</h2>
-          <p class="monto"><b>{pesos(OFERTA.lista.anual)}</b> por año · {porMes(OFERTA.lista.anual)} por mes</p>
-          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.anual)}</s> <b>{pesos(OFERTA.fundador.anual)}</b> el primer año · {porMes(OFERTA.fundador.anual)} por mes</p>
+          <p class="monto"><b>{pesos(OFERTA.lista.anual)}</b> por año</p>
+          <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.anual)}</s> <b>{pesos(OFERTA.fundador.anual)}</b> por año</p>
           <ul class="lista">
             <li>El alta con tus datos, incluida</li>
             <li>Precio congelado por 12 meses</li>
@@ -130,7 +135,7 @@ const preguntas = [
         <p>Reservas, caja, socios, canchas, profesores, academia, torneos, la App del club, el Panel y Sensei. Sin límite de canchas, socios ni usuarios.</p>
       </div>
       <a href="/club-semilla" class="fundadores-banda aparece">
-        <span><b>Clubes Fundadores.</b> Los primeros {OFERTA.cuposFundador} clubes que pagan tienen la mitad el primer año. <span data-cupos>Lugares contados.</span></span>
+        <span><b>Clubes Fundadores.</b> Los primeros {OFERTA.cuposFundador} clubes que pagan tienen precio propio mientras sigan. <span data-cupos>Lugares contados.</span></span>
         <span class="ir-a">Conocé los beneficios →</span>
       </a>
     </div>

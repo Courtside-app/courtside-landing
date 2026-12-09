@@ -1,16 +1,16 @@
 ---
 // Clubes Fundadores (antes «Clubes Semilla»; la dirección /club-semilla se
-// conserva porque ya circula). Los primeros 10 clubes que pagan, la mitad el
-// primer año. El contador sale del backend (`[data-cupos]`, script de Base).
+// conserva porque ya circula). Los primeros 10 clubes que pagan, con precio
+// propio mientras sigan. El contador sale del backend (`[data-cupos]`, script de Base).
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { altaUrl, demoUrl } from '../lib/contacto';
-import { OFERTA, pesos, porMes } from '../lib/oferta';
+import { OFERTA, pesos } from '../lib/oferta';
 ---
 
 <Base
   title="Clubes Fundadores — RaketSense"
-  description={`Los primeros ${OFERTA.cuposFundador} clubes de tenis y pádel que se suman a RaketSense pagan la mitad el primer año: ${pesos(OFERTA.fundador.mensual)} por mes o ${pesos(OFERTA.fundador.anual)} el año, con el alta con tus datos incluida en el anual.`}
+  description={`Los primeros ${OFERTA.cuposFundador} clubes de tenis y pádel que se suman a RaketSense tienen precio de Fundador mientras sigan: ${pesos(OFERTA.fundador.mensual)} por mes o ${pesos(OFERTA.fundador.anual)} el año, con el alta con tus datos incluida en el anual.`}
 >
   <style>
     .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 2rem; }
@@ -38,17 +38,17 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
     <div class="hero-media"><Foto nombre="semilla" alt="Club de tenis y pádel al atardecer" prioridad /></div>
     <div class="wrap">
       <p class="eyebrow">Clubes Fundadores</p>
-      <h1>Crecé con RaketSense <span>desde el primer día.</span></h1>
+      <h1>Los primeros diez clubes <span>de RaketSense.</span></h1>
       <p class="lead">
-        Los primeros {OFERTA.cuposFundador} clubes que pagan tienen la mitad del precio el primer año, línea
-        directa con quien construye RaketSense y voz en lo que viene. A cambio, que lo uses de verdad y nos
-        digas qué anda y qué no.
+        Los primeros {OFERTA.cuposFundador} clubes que pagan tienen precio de Fundador mientras sigan, contacto
+        directo con el equipo y voz en lo que viene. A cambio, les pedimos uso real y su opinión sobre qué
+        funciona y qué no.
       </p>
       <div class="hero-actions">
         <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
         <a href="/contacto?motivo=fundador" class="btn btn-lg">Arrancá con tus datos</a>
       </div>
-      <p class="hero-note"><span data-cupos>Lugares contados.</span> El lugar es del club que paga primero.</p>
+      <p class="hero-note"><span data-cupos>Lugares contados.</span> Ya trabajamos con el primer club.</p>
     </div>
   </header>
 
@@ -63,11 +63,11 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
             <tbody>
             <tr>
               <th scope="row">Mes a mes</th>
-              <td><span class="precio">{pesos(OFERTA.fundador.mensual)}</span><span class="nota">por mes el primer año · antes <del class="antes">{pesos(OFERTA.lista.mensual)}</del></span></td>
+              <td><span class="precio">{pesos(OFERTA.fundador.mensual)}</span><span class="nota">por mes, mientras sigas · lista <del class="antes">{pesos(OFERTA.lista.mensual)}</del></span></td>
             </tr>
             <tr>
               <th scope="row">Pagando el año</th>
-              <td><span class="precio">{pesos(OFERTA.fundador.anual)}</span><span class="nota">{porMes(OFERTA.fundador.anual)} por mes · antes <del class="antes">{pesos(OFERTA.lista.anual)}</del></span></td>
+              <td><span class="precio">{pesos(OFERTA.fundador.anual)}</span><span class="nota">precio congelado 12 meses · lista <del class="antes">{pesos(OFERTA.lista.anual)}</del></span></td>
             </tr>
             </tbody>
           </table>
@@ -99,7 +99,7 @@ import { OFERTA, pesos, porMes } from '../lib/oferta';
         <div class="step aparece"><h3>Te registrás o nos escribís</h3><p>Probalo gratis, o te acompañamos a arrancar con lo que ya tenés.</p></div>
         <div class="step aparece t1"><h3>Tu club, armado</h3><p>Vos con el asistente, o con nosotros al lado.</p></div>
         <div class="step aparece t2"><h3>{OFERTA.diasDePrueba} días de prueba</h3><p>Todo prendido, sin tarjeta. Te acompañamos.</p></div>
-        <div class="step aparece t3"><h3>Pagás y quedás Fundador</h3><p>La mitad el primer año, mientras queden lugares.</p></div>
+        <div class="step aparece t3"><h3>Pagás y quedás Fundador</h3><p>Tu precio de Fundador, mientras sigas con RaketSense.</p></div>
       </div>
     </div>
   </section>
