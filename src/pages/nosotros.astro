@@ -1,0 +1,82 @@
+---
+// Nosotros: quién está atrás. Lugar para crecer (equipo, clubes que lo usan)
+// cuando haya permiso para nombrarlos.
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Llamado from '../components/Llamado.astro';
+---
+
+<Base
+  title="Nosotros — RaketSense"
+  description="RaketSense nace adentro de un club: lo dirige un profesor y licenciado en gestión con más de quince años al frente de una academia de tenis, hoy ingeniero en inteligencia artificial."
+>
+  <style>
+    .quienes { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+    .caras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cara { aspect-ratio: 4 / 5; border-radius: 9px; overflow: hidden; background: var(--bg); }
+    .cara-club :global(.foto) { object-position: 20% center; }
+    .cara-ia :global(.foto) { object-position: 12% 20%; }
+    .quienes .lead + .lead { margin-top: 1rem; }
+    .hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 7px; overflow: hidden; margin-top: 1.5rem; }
+    .hito { background: var(--bg); padding: 0.85rem 1rem; }
+    .hito b { display: block; font-size: 1.3rem; letter-spacing: -0.03em; }
+    .hito span { font-size: 0.82rem; color: var(--ink2); }
+    @media (max-width: 860px) { .quienes { grid-template-columns: 1fr; gap: 2rem; } }
+    @media (max-width: 520px) { .hitos { grid-template-columns: 1fr; } }
+  </style>
+
+  <Encabezado
+    rotulo="Nosotros"
+    bajada="RaketSense no arranca en la tecnología: arranca en el mostrador. Lo hacemos para los clubes que conocemos desde adentro."
+    foto="academia"
+    alt="Una mano saca una pelota del canasto de la clase"
+  >
+    Hecho por <span>gente de club.</span>
+  </Encabezado>
+
+  <section class="primera">
+    <div class="wrap quienes">
+      <div class="caras aparece">
+        <figure class="cara cara-club">
+          <Foto nombre="equipo" alt="En la cancha de polvo de ladrillo, con una clase de fondo" />
+        </figure>
+        <figure class="cara cara-ia">
+          <Foto nombre="equipo-ia" alt="Dando una charla sobre agentes de inteligencia artificial" />
+        </figure>
+      </div>
+      <div>
+        <p class="eyebrow aparece">Quiénes lo hacemos</p>
+        <h2 class="aparece">Las dos caras en la misma persona.</h2>
+        <p class="lead aparece">
+          RaketSense nace adentro de un club. Lo dirige un profesor de educación física y licenciado
+          en gestión que estuvo más de quince años al frente de una academia de tenis, y que hoy es
+          ingeniero en inteligencia artificial.
+        </p>
+        <p class="lead aparece">
+          Por eso cada pantalla empieza por lo que pasa en el mostrador, y la inteligencia trabaja
+          sobre los datos reales de tu club.
+        </p>
+        <div class="hitos aparece">
+          <div class="hito"><b>+15 años</b><span>dirigiendo una academia de tenis</span></div>
+          <div class="hito"><b>Gestión</b><span>licenciatura y oficio de club</span></div>
+          <div class="hito"><b>IA</b><span>ingeniería aplicada a tus datos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow aparece">Cómo trabajamos</p>
+      <h2 class="aparece">Lo que nos importa.</h2>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">El mostrador</span><h3>Sin cambiar cómo trabaja tu gente</h3><p>El cliente sigue reservando como siempre: por WhatsApp, en el mostrador o con la App del club. Lo que se carga en segundos alimenta todo lo demás.</p></div>
+        <div class="cell"><span class="tag">La respuesta</span><h3>Primero la conclusión, después el dato</h3><p>Cada pantalla abre con una frase que dice cómo viene el club. Los números están abajo, para quien los quiera mirar.</p></div>
+        <div class="cell"><span class="tag">Cerca</span><h3>Hablás con el equipo que lo construye</h3><p>Soporte por WhatsApp del mismo equipo que lo desarrolla. Lo que nos pedís define lo que viene.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Llamado titulo="Conocé RaketSense en tu club." />
+</Base>

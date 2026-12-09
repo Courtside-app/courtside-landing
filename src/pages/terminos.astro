@@ -1,0 +1,135 @@
+---
+// Términos y privacidad. La abre la casilla del registro del panel
+// («Crear mi club» → `raketsense.com/terminos`). Lo que dice de precio, prueba
+// y garantía sale de `oferta.ts`: si cambia la oferta, cambia acá solo.
+import Base from '../layouts/Base.astro';
+import { contactEmail } from '../lib/contacto';
+import { OFERTA } from '../lib/oferta';
+
+const vigencia = '8 de diciembre de 2026';
+---
+
+<Base
+  title="Términos y privacidad — RaketSense"
+  description="Las condiciones de uso de RaketSense y qué hacemos con los datos de tu club."
+>
+  <style>
+    .legal { max-width: 72ch; padding-top: 3.5rem; padding-bottom: 4rem; }
+    .legal h1 { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 0.95; }
+    .legal .vigencia { color: var(--muted); font-size: 0.9rem; margin: 0.75rem 0 2rem; }
+    .legal h2 { font-size: 1.6rem; margin: 2.5rem 0 0.6rem; max-width: none; }
+    .legal h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+    .legal p, .legal li { color: var(--ink2); }
+    .legal p + p { margin-top: 0.75rem; }
+    .legal ul { margin: 0.5rem 0 0 1.2rem; display: grid; gap: 0.35rem; }
+    .legal .indice { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; }
+  </style>
+
+  <article class="wrap legal">
+    <p class="eyebrow">RaketSense</p>
+    <h1>Términos y privacidad</h1>
+    <p class="vigencia">Vigentes desde el {vigencia}.</p>
+    <p class="indice"><a href="#terminos">Términos de uso</a><a href="#privacidad">Privacidad</a><a href="#contacto-legal">Contacto</a></p>
+
+    <h2 id="terminos">Términos de uso</h2>
+
+    <h3>Qué es RaketSense</h3>
+    <p>
+      RaketSense es un sistema de gestión para clubes de tenis y pádel: reservas, caja, socios,
+      profesores, academia, torneos, la App del club y el panel con la lectura del club. Lo usa quien
+      administra el club. Al crear tu club aceptás estos términos en nombre del club.
+    </p>
+
+    <h3>Tu cuenta</h3>
+    <ul>
+      <li>Te registrás con tu nombre y tu mail; la contraseña la elegís vos con el enlace que te llega.</li>
+      <li>Cuidá tu contraseña y la de las personas a las que les des acceso. Lo que se hace con una cuenta del club lo hace el club.</li>
+      <li>Cada persona puede crear un club. Si administrás más de uno, escribinos.</li>
+    </ul>
+
+    <h3>Prueba y abono</h3>
+    <ul>
+      <li>La prueba dura {OFERTA.diasDePrueba} días, es gratis y no pide tarjeta.</li>
+      <li>Al terminar la prueba, si no pagaste, el club queda en sólo lectura: ves todo, pero no podés cargar nada nuevo. Tus datos quedan guardados.</li>
+      <li>El abono es por club, mes a mes o por año, al precio publicado en raketsense.com el día que pagás. El precio anual queda fijo por los 12 meses pagados.</li>
+      <li>El precio de Club Fundador vale para los primeros {OFERTA.cuposFundador} clubes que pagan, mientras el club siga con RaketSense. Mes a mes, los precios se ajustan por inflación; pagando el año, quedan congelados 12 meses.</li>
+      <li>El plan anual tiene garantía de {OFERTA.diasDeGarantia} días: si dentro de ese plazo nos pedís la baja, te devolvemos lo pagado.</li>
+      <li>Si un pago se atrasa, te avisamos. Si no se regulariza, el club puede pasar a sólo lectura.</li>
+      <li>Podés dejar de usar RaketSense cuando quieras. Lo pagado mes a mes no se devuelve.</li>
+    </ul>
+
+    <h3>Uso correcto</h3>
+    <ul>
+      <li>Cargá sólo datos que tu club tenga derecho a usar.</li>
+      <li>No intentes entrar a datos de otro club ni afectar el funcionamiento del sistema.</li>
+      <li>Si alguien usa RaketSense para algo de esto, podemos suspender su acceso.</li>
+    </ul>
+
+    <h3>El servicio</h3>
+    <p>
+      Hacemos lo posible para que RaketSense ande siempre y sin errores, pero puede haber cortes o
+      fallas. Las lecturas del panel y las respuestas de Sensei salen de lo que el club carga: sirven para
+      decidir, no reemplazan a tu contador. Respondemos por el servicio hasta el monto que el club haya
+      pagado en los últimos 12 meses.
+    </p>
+    <p>
+      RaketSense cambia y mejora. Si un cambio de estos términos te afecta, te avisamos por mail antes de
+      que entre en vigencia.
+    </p>
+
+    <h2 id="privacidad">Privacidad</h2>
+
+    <h3>Los datos son del club</h3>
+    <p>
+      Lo que el club carga (clientes, socios, reservas, cobros, profesores) es del club. Nosotros lo
+      guardamos y lo procesamos por cuenta del club, sólo para que RaketSense funcione. No vendemos datos
+      ni los usamos para publicidad.
+    </p>
+
+    <h3>Qué datos tratamos</h3>
+    <ul>
+      <li><b>De quien administra el club:</b> nombre, mail y lo que hace en el panel.</li>
+      <li><b>De los clientes y socios del club:</b> lo que el club carga (nombre, celular, mail si lo hay, categoría, reservas, pagos y cuenta corriente).</li>
+      <li><b>De quien usa la App del club:</b> nombre y celular, y sus reservas. El celular guarda una llave para no pedirlos cada vez.</li>
+    </ul>
+
+    <h3>Dónde se guardan</h3>
+    <p>
+      En servidores de proveedores de nube (Supabase y Microsoft Azure), fuera de Argentina, con acceso
+      restringido y conexión cifrada. Cada club ve sólo sus datos.
+    </p>
+
+    <h3>Sensei, la inteligencia artificial</h3>
+    <p>
+      Cuando alguien del club le pregunta a Sensei, le mandamos al proveedor de inteligencia artificial
+      (Anthropic) los datos necesarios para responder, como nombres y montos; nunca teléfonos. No guardamos la
+      charla. El club puede apagar Sensei en Configuración → Módulos.
+    </p>
+
+    <h3>Mails</h3>
+    <p>
+      Te escribimos por lo que hace a tu cuenta: el enlace para entrar, avisos de la prueba y del abono.
+      No mandamos publicidad sin pedirte permiso.
+    </p>
+
+    <h3>Si te vas</h3>
+    <p>
+      Si das de baja el club, te damos tus datos en planillas si los pedís, y los borramos dentro de los
+      90 días siguientes, salvo lo que la ley nos obligue a guardar.
+    </p>
+
+    <h3>Tus derechos</h3>
+    <p>
+      Cualquier persona puede pedir ver, corregir o borrar sus datos (Ley 25.326 de Protección de Datos
+      Personales). Si sos cliente o socio de un club, pedíselo primero al club, que es quien carga tus
+      datos; si no te responde, escribinos. La Agencia de Acceso a la Información Pública es el órgano de
+      control.
+    </p>
+
+    <h2 id="contacto-legal">Contacto</h2>
+    <p>
+      Por cualquier duda sobre estos términos o tus datos: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      Estos términos se rigen por las leyes de la República Argentina.
+    </p>
+  </article>
+</Base>

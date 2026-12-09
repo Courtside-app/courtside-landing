@@ -1,0 +1,24 @@
+---
+// Cierre de cada página: las dos entradas, siempre iguales.
+import { altaUrl, demoUrl } from '../lib/contacto';
+import { OFERTA } from '../lib/oferta';
+
+interface Props {
+  titulo?: string;
+}
+const { titulo = 'Probalo en tu club.' } = Astro.props;
+---
+
+<section class="llamado">
+  <div class="wrap">
+    <h2 class="aparece">{titulo}</h2>
+    <p class="lead aparece">
+      {OFERTA.diasDePrueba} días gratis, sin tarjeta. O te acompañamos a arrancar con lo que ya tenés.
+    </p>
+    <div class="hero-actions aparece">
+      <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
+      <a href="/contacto" class="btn btn-lg">Arrancá con tus datos</a>
+    </div>
+    <p class="hero-note aparece">¿Querés verlo antes? <a href={demoUrl}>Mirá la demo</a>, sin registrarte.</p>
+  </div>
+</section>
