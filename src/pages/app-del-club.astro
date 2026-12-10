@@ -11,7 +11,7 @@ import Llamado from '../components/Llamado.astro';
 
 <Base
   title="App del club — RaketSense"
-  description="Tus clientes reservan desde el celular con el QR del club: nombre y celular, sin mail ni contraseña. El pedido aparece al instante en tu grilla y vos ponés las reglas."
+  description="Tus clientes reservan desde el celular con el QR del club, con nombre y celular y sin contraseña. El pedido llega al instante a tu grilla y el club define las reglas."
 >
   <style>
     .app-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
@@ -32,7 +32,7 @@ import Llamado from '../components/Llamado.astro';
 
   <Encabezado
     rotulo="App del club"
-    bajada="Ponés el QR en el mostrador o mandás el enlace por WhatsApp. El cliente ve la grilla del día y pide su turno, y el pedido aparece al instante en tu grilla."
+    bajada="Ponés el QR en el mostrador o enviás el enlace por WhatsApp. El cliente ve la grilla del día y pide su turno. El pedido llega al instante a tu grilla."
     foto="padel"
     alt="Paletas y pelotas sobre una cancha de pádel azul"
     variante="padel"
@@ -44,11 +44,11 @@ import Llamado from '../components/Llamado.astro';
     <div class="wrap app-grid">
       <div>
         <p class="eyebrow aparece">Cómo entra tu cliente</p>
-        <h2 class="aparece">Nombre y celular. Nada más.</h2>
+        <h2 class="aparece">Con nombre y celular.</h2>
         <div class="steps aparece">
           <div class="step"><h3>Escanea el QR o abre el enlace</h3><p>El del mostrador, o el que le mandás por WhatsApp desde su ficha.</p></div>
           <div class="step"><h3>Escribe su nombre y su celular</h3><p>Sin mail ni contraseña. Queda guardado en su teléfono para la próxima.</p></div>
-          <div class="step"><h3>Pide su turno</h3><p>Ve qué canchas están libres y elige. Lo confirmás vos, o se confirma solo.</p></div>
+          <div class="step"><h3>Pide su turno</h3><p>Ve las canchas libres y elige. El club lo confirma, o se confirma solo.</p></div>
         </div>
       </div>
       <Celu />
@@ -57,32 +57,32 @@ import Llamado from '../components/Llamado.astro';
 
   <section>
     <div class="wrap">
-      <p class="eyebrow aparece">Vos tenés el control</p>
-      <h2 class="aparece">Tu club, tus reglas.</h2>
+      <p class="eyebrow aparece">Reglas del club</p>
+      <h2 class="aparece">Tu club define las reglas.</h2>
       <div class="dos">
         <div class="caja aparece">
-          <h3>Qué decidís vos</h3>
+          <h3>Lo que define el club</h3>
           <ul class="lista">
-            <li>Si cada pedido lo confirmás desde el mostrador o se confirma solo</li>
+            <li>Si cada pedido se confirma desde el mostrador o automáticamente</li>
             <li>Con cuántos días de anticipación se reserva</li>
-            <li>Cuántos turnos puede tener cada uno a la vez</li>
+            <li>Cuántos turnos puede tener cada cliente a la vez</li>
             <li>Si el cliente puede cancelar solo, y hasta cuándo</li>
-            <li>Si un número nuevo espera tu aprobación antes de reservar</li>
+            <li>Si un número nuevo necesita tu aprobación antes de reservar</li>
           </ul>
         </div>
         <div class="caja aparece t1">
           <h3>Cómo funciona</h3>
           <ul class="lista">
-            <li>Muestra qué canchas están libres, nunca quién juega</li>
+            <li>Muestra las canchas libres, no quién juega</li>
             <li>Los profes reservan sus clases desde la misma grilla</li>
             <li>Tu equipo ve los pedidos por confirmar desde el celular</li>
-            <li>Se instala desde el navegador, sin bajar nada de una tienda</li>
+            <li>Se instala desde el navegador, sin tienda de aplicaciones</li>
             <li>Viene incluida en el plan, sin costo aparte</li>
           </ul>
         </div>
       </div>
       <p class="jugador aparece">
-        <span><b>¿Jugás y querés reservar?</b> La App del club la abre cada club: pedile el QR al tuyo.</span>
+        <span><b>¿Sos jugador?</b> Cada club tiene su propia App del club: pedile el QR al tuyo.</span>
       </p>
     </div>
   </section>

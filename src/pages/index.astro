@@ -52,8 +52,8 @@ const puertas = [
     alt: 'Saque en una cancha de polvo de ladrillo, visto desde arriba',
     variante: 'polvo' as const,
     rotulo: 'Gestión',
-    titulo: 'Lo de todos los días',
-    texto: 'Reservas, caja, socios, canchas, profes, academia y torneos en una sola herramienta.',
+    titulo: 'Todo el club en un lugar',
+    texto: 'Reservas, caja, socios, canchas, profes, academia y torneos.',
   },
   {
     href: '/app-del-club',
@@ -62,7 +62,7 @@ const puertas = [
     variante: 'padel' as const,
     rotulo: 'App del club',
     titulo: 'Tus clientes reservan con un QR',
-    texto: 'Nombre y celular, sin mail ni contraseña. El pedido cae en tu grilla al instante.',
+    texto: 'Con nombre y celular, sin mail ni contraseña. El pedido llega a tu grilla al instante.',
   },
   {
     href: '/funciones#inteligencia',
@@ -71,15 +71,15 @@ const puertas = [
     variante: 'polvo' as const,
     rotulo: 'Inteligencia',
     titulo: 'Cómo viene el club, cada mañana',
-    texto: 'Con lo que el mostrador carga, el Panel te dice cómo viene el mes y qué hay que resolver.',
+    texto: 'Con lo que se carga en el mostrador, el Panel muestra cómo viene el mes y qué hay que resolver.',
   },
 ];
 ---
 
 <Base
   title="RaketSense — Gestión integral para clubes de tenis y pádel"
-  description="RaketSense: gestión integral para clubes de tenis y pádel. Reservas, caja, socios, profes, academia y torneos en un solo lugar, y tus clientes reservan desde el celular con un QR. Probalo gratis 14 días."
-  ogDescription="Todo tu club en un solo lugar: reservas, caja, socios, profes y torneos. Tus clientes reservan desde el celular con la App del club, y cada mañana el panel te dice cómo viene el mes."
+  description="RaketSense: gestión integral para clubes de tenis y pádel. Reservas, caja, socios, profes, academia y torneos en un solo lugar. Tus clientes reservan desde el celular con un QR. Probalo gratis 14 días."
+  ogDescription="Todo tu club en un solo lugar: reservas, caja, socios, profes y torneos. Tus clientes reservan desde el celular con la App del club. Cada mañana, el Panel muestra cómo viene el mes."
 >
   <style>
     /* Portada: la grilla de Reservas de un club de ejemplo, montada sobre el
@@ -186,19 +186,19 @@ const puertas = [
       <Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" />
     </div>
     <div class="wrap">
-      <a href="/club-semilla" class="pill"><b>Clubes Fundadores</b> Conocé los beneficios →</a>
+      <a href="/club-semilla" class="pill"><b>Clubes Fundadores</b> Ver beneficios →</a>
       <p class="eyebrow">Tenis · Pádel · Gestión integral</p>
       <h1>Todo tu club <span>en un solo lugar.</span></h1>
       <p class="lead">
-        Gestión integral para clubes de tenis y pádel: reservas, caja, socios, profes y torneos.
-        Y tus clientes reservan desde el celular con un QR.
+        Reservas, caja, socios, profes y torneos en un solo sistema.
+        Tus clientes reservan desde el celular con un QR.
       </p>
       <div class="hero-actions">
         <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
         <a href="/contacto" class="btn btn-lg">Arrancá con tus datos</a>
       </div>
       <p class="hero-note">
-        Sin tarjeta. Tu club andando en 10 minutos. · <a href={demoUrl}>O mirá la demo</a>, sin registrarte.
+        Sin tarjeta. Tu club cargado en 10 minutos. · <a href={demoUrl}>O mirá la demo</a>, sin registrarte.
       </p>
     </div>
   </header>
@@ -256,10 +256,10 @@ const puertas = [
   <section class="primera">
     <div class="wrap">
       <p class="eyebrow aparece">Qué es RaketSense</p>
-      <h2 class="aparece">Un club es mucho más que una grilla de turnos.</h2>
+      <h2 class="aparece">Un club es más que una grilla de turnos.</h2>
       <p class="lead aparece">
-        Canchas, gente, profesores, chicos que arrancan. RaketSense acompaña el club entero, y todo
-        lo que entra por WhatsApp, por el mostrador o por la App del club queda en el mismo lugar.
+        Lo que entra por WhatsApp, por el mostrador o por la App del club queda en un solo lugar:
+        canchas, socios, profes y academia.
       </p>
       <div class="puertas">
         {puertas.map((p, i) => (
@@ -283,9 +283,9 @@ const puertas = [
       <p class="eyebrow aparece">Por qué RaketSense</p>
       <h2 class="aparece">Más simple que tu Excel. Más barato que hacerlo a medida.</h2>
       <div class="grid-3 aparece">
-        <div class="cell"><span class="tag">Desde el primer día</span><h3>Tus datos adentro</h3><p>Cargás tus clientes desde una planilla, o te acompañamos a hacerlo. No arrancás de cero.</p></div>
-        <div class="cell"><span class="tag">Soporte</span><h3>Te responde una persona</h3><p>Del equipo que lo construye, por WhatsApp. No un formulario ni un bot.</p></div>
-        <div class="cell"><span class="tag">Tus datos</span><h3>Tu información es tuya</h3><p>Los datos son del club, no nuestros. Si un día te vas, te los damos en planillas.</p></div>
+        <div class="cell"><span class="tag">Desde el primer día</span><h3>Tus datos adentro</h3><p>Cargás tus clientes desde una planilla o te acompañamos a hacerlo.</p></div>
+        <div class="cell"><span class="tag">Soporte</span><h3>Soporte por WhatsApp</h3><p>Te responde el equipo de RaketSense.</p></div>
+        <div class="cell"><span class="tag">Tus datos</span><h3>Tu información es tuya</h3><p>Los datos son del club. Si dejás RaketSense, te los entregamos en planillas.</p></div>
       </div>
     </div>
   </section>
@@ -298,11 +298,11 @@ const puertas = [
           <p class="eyebrow">Precio</p>
           <h2>Un solo plan. Todo incluido.</h2>
           <p class="monto">{pesos(OFERTA.lista.mensual)}<small>por mes</small></p>
-          <p>Canchas, socios y usuarios sin límite. Pagando el año, el alta con tus datos va incluida.</p>
+          <p>Canchas, socios y usuarios sin límite. Con el plan anual, el alta con tus datos está incluida.</p>
         </div>
         <div class="acciones">
           <a href="/precios" class="btn btn-lg">Ver precios y planes</a>
-          <a href="/club-semilla" class="ir-a">Clubes Fundadores: conocé los beneficios →</a>
+          <a href="/club-semilla" class="ir-a">Clubes Fundadores: ver beneficios →</a>
         </div>
       </div>
     </div>
@@ -315,8 +315,7 @@ const puertas = [
         <p class="eyebrow aparece">Demo</p>
         <h2 class="aparece">Probá un día en un club de pádel.</h2>
         <p class="lead aparece">
-          Recorré Las Tipas Pádel, un club de ejemplo que usa RaketSense hace cuatro meses.
-          Siete pasos, a tu ritmo, sin registrarte.
+          Recorré Las Tipas Pádel, un club de ejemplo. Siete pasos, a tu ritmo, sin registrarte.
         </p>
         <div class="demo-pasos aparece">
           <span>Abrir la caja</span><span>Reservar una cancha</span><span>Cobrar</span><span>Encontrar las horas flojas</span><span>Cerrar la caja</span>

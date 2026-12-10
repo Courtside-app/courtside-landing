@@ -10,7 +10,7 @@ import Llamado from '../components/Llamado.astro';
 
 <Base
   title="Funciones — RaketSense"
-  description="Reservas, caja, socios, canchas, profesores, academia y torneos en una sola herramienta, y un Panel que cada mañana te dice cómo viene el club."
+  description="Reservas, caja, socios, canchas, profesores, academia y torneos en una sola herramienta, y un Panel que muestra cómo viene el club."
 >
   <style>
     /* Panel de ejemplo: la lectura del día, en texto real. */
@@ -73,11 +73,11 @@ import Llamado from '../components/Llamado.astro';
 
   <Encabezado
     rotulo="Funciones"
-    bajada="Reservas, caja, socios, canchas, profes, academia y torneos en una sola herramienta. Y con lo que el mostrador carga, un Panel que te dice cómo viene el club."
+    bajada="Reservas, caja, socios, canchas, profes, academia y torneos en una sola herramienta, y un Panel que muestra cómo viene el club."
     foto="tenis"
     alt="Saque en una cancha de polvo de ladrillo, visto desde arriba"
   >
-    Lo de todos los días, <span>y lo que te dice.</span>
+    Gestión diaria <span>y lectura del club.</span>
     <nav class="salto" slot="acciones" aria-label="En esta página">
       <a href="#gestion">Gestión</a><a href="#inteligencia">Inteligencia</a><a href="#para-quien">Para quién</a>
     </nav>
@@ -89,30 +89,30 @@ import Llamado from '../components/Llamado.astro';
       <p class="eyebrow aparece">Gestión integral</p>
       <h2 class="aparece">Sin cambiar cómo trabaja tu gente.</h2>
       <p class="lead aparece">
-        Lo que entra por WhatsApp, por el mostrador o desde la App del club queda en la misma grilla, y de
-        ahí sale todo lo demás.
+        Lo que entra por WhatsApp, por el mostrador o por la App del club queda en la misma grilla.
+        De ahí sale el resto.
       </p>
       <div class="grid-3 aparece">
-        <div class="cell"><span class="tag">Reservas</span><h3>Grilla por cancha y hora</h3><p>Eventuales, fijos semanales, clases y academia en la misma grilla. Sin doble reserva: lo garantiza la base, no la memoria del mostrador.</p></div>
-        <div class="cell"><span class="tag">Caja</span><h3>Apertura, cobros, arqueo y cierre Z</h3><p>Efectivo, transferencia, tarjeta o cuenta corriente. Cada peso queda en un libro que no se edita: se revierte.</p></div>
+        <div class="cell"><span class="tag">Reservas</span><h3>Grilla por cancha y hora</h3><p>Eventuales, fijos semanales, clases y academia en la misma grilla. Sin doble reserva: el sistema lo impide.</p></div>
+        <div class="cell"><span class="tag">Caja</span><h3>Apertura, cobros, arqueo y cierre Z</h3><p>Efectivo, transferencia, tarjeta o cuenta corriente. Cada movimiento queda registrado y no se edita: se revierte.</p></div>
         <div class="cell"><span class="tag">Socios</span><h3>Padrón, categorías y precios diferenciales</h3><p>Socio, abonado, cliente. Responsable de pago por familia, carnet al día, cuenta corriente.</p></div>
         <div class="cell"><span class="tag">Canchas</span><h3>Tarifas por franja y mantenimiento</h3><p>Precio por categoría y horario. Tareas de mantenimiento con costo, que entran al resultado del club.</p></div>
         <div class="cell"><span class="tag">Profesores y academia</span><h3>Clases, grupos y cuotas</h3><p>Disponibilidad, clases particulares, grupos por edad y nivel con cuota mensual. Lo que cobra el club y lo que le paga al profe.</p></div>
-        <div class="cell"><span class="tag">Torneos</span><h3>Inscripción, cuadro y programación</h3><p>Eliminación o round robin. Cada partido programado ocupa la cancha de verdad, y la inscripción se cobra en caja.</p></div>
+        <div class="cell"><span class="tag">Torneos</span><h3>Inscripción, cuadro y programación</h3><p>Eliminación o round robin. Cada partido programado ocupa la cancha en la grilla, y la inscripción se cobra en caja.</p></div>
       </div>
-      <p class="aparece mas"><a href="/app-del-club" class="ir-a">Y tus clientes reservan desde el celular: la App del club →</a></p>
+      <p class="aparece mas"><a href="/app-del-club" class="ir-a">App del club: tus clientes reservan desde el celular →</a></p>
     </div>
   </section>
 
   <!-- INTELIGENCIA: lo que el club descubre con sus propios datos. Sin promesas de funciones de IA. -->
   <section id="inteligencia">
     <div class="wrap">
-      <p class="eyebrow aparece">Y además, inteligencia</p>
-      <h2 class="aparece">Las apps de reservas te dicen quién jugó. RaketSense te dice cómo va el club.</h2>
+      <p class="eyebrow aparece">Inteligencia</p>
+      <h2 class="aparece">Además de quién jugó, cómo va el club.</h2>
       <p class="lead aparece">
-        Todo lo que el mostrador carga se convierte en una lectura del club. Cada mañana, el panel te
-        dice cómo viene el mes y dónde está la próxima oportunidad. Pensado desde el primer día para
-        trabajar con inteligencia artificial sobre los datos reales de tu club.
+        Lo que se carga en el mostrador alimenta el Panel. Cada mañana muestra cómo viene el mes y qué
+        conviene hacer. Está pensado para trabajar con inteligencia artificial sobre los datos reales
+        del club.
       </p>
 
       <div class="verdict aparece" aria-label="Ejemplo del panel de Las Tipas Pádel, un club de ejemplo">
@@ -138,14 +138,14 @@ import Llamado from '../components/Llamado.astro';
         </div>
       </div>
 
-      <p class="lead preguntas-intro aparece">Seis preguntas que hoy contestás a ojo, respondidas con lo que el mostrador carga todos los días.</p>
+      <p class="lead preguntas-intro aparece">Seis preguntas que hoy se contestan a ojo, respondidas con los datos que ya cargás.</p>
       <div class="questions">
-        <div class="q aparece"><b>¿De dónde viene la plata?</b><span>Ingresos por fuente: alquiler, academia, buffet, torneos. Cuál crece y cuál se cae.</span></div>
-        <div class="q aparece t1"><b>¿Cuándo tengo las canchas vacías?</b><span>Ocupación por día y hora. La franja muerta del martes, con nombre y apellido.</span></div>
-        <div class="q aparece t2"><b>¿Gané o perdí este mes?</b><span>Ingresos contra egresos, con costos reales de profesores y buffet, no facturación bruta.</span></div>
-        <div class="q aparece"><b>¿Quién dejó de venir?</b><span>Socios en riesgo antes de que se vayan del todo. Retención es plata.</span></div>
-        <div class="q aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, clases y grupos por profesor, mes a mes. Datos para que cada profe llene su agenda.</span></div>
-        <div class="q aparece t2"><b>¿Cómo vienen los cobros?</b><span>Cuenta corriente por familia, saldos claros y cobro directo desde la caja.</span></div>
+        <div class="q aparece"><b>¿De dónde vienen los ingresos?</b><span>Ingresos por fuente: alquiler, academia, buffet, torneos. Cuál crece y cuál baja.</span></div>
+        <div class="q aparece t1"><b>¿Cuándo tengo las canchas vacías?</b><span>Ocupación por día y hora. Ocupación por día y hora, con las franjas de menor uso.</span></div>
+        <div class="q aparece t2"><b>¿Hubo ganancia este mes?</b><span>Ingresos menos egresos, con el costo real de profesores y buffet.</span></div>
+        <div class="q aparece"><b>¿Quién dejó de venir?</b><span>Socios en riesgo, antes de que se vayan.</span></div>
+        <div class="q aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, clases y grupos por profesor, mes a mes. Datos para completar la agenda de cada profesor.</span></div>
+        <div class="q aparece t2"><b>¿Cómo vienen los cobros?</b><span>Cuenta corriente por familia, saldos y cobro desde la caja.</span></div>
       </div>
     </div>
   </section>
@@ -155,19 +155,19 @@ import Llamado from '../components/Llamado.astro';
     <div class="wrap">
       <p class="eyebrow aparece">Para clubes de raqueta</p>
       <h2 class="aparece">Tenis, pádel o los dos.</h2>
-      <p class="lead aparece">Clubes de 3 a 20 canchas, con o sin academia. Turnos de una hora o de hora y media, socios o clientes: se ajusta a cómo funciona tu club.</p>
+      <p class="lead aparece">Clubes de 3 a 20 canchas, con o sin academia. Turnos de una hora o de hora y media, socios o clientes. Se adapta a cómo trabaja tu club.</p>
       <div class="vida">
         <div class="vida-card aparece">
           <div class="vida-captura"><Foto nombre="tenis" alt="Saque en una cancha de polvo de ladrillo, visto desde arriba" /></div>
-          <div class="vida-texto"><b>Tenis</b><span>Turnos fijos, socios de toda la vida y canchas que hay que cuidar.</span></div>
+          <div class="vida-texto"><b>Tenis</b><span>Turnos fijos, socios y mantenimiento de canchas.</span></div>
         </div>
         <div class="vida-card aparece t1">
           <div class="vida-captura"><Foto nombre="padel" alt="Paletas y pelotas sobre una cancha de pádel azul" variante="padel" /></div>
-          <div class="vida-texto"><b>Pádel</b><span>Turnos de hora y media, noches llenas y mañanas por llenar.</span></div>
+          <div class="vida-texto"><b>Pádel</b><span>Turnos de hora y media y control de la ocupación por franja.</span></div>
         </div>
         <div class="vida-card aparece t2">
           <div class="vida-captura"><Foto nombre="academia" alt="Una mano saca una pelota del canasto de la clase" /></div>
-          <div class="vida-texto"><b>Academia</b><span>Grupos por edad y nivel, cuotas al día y profes con la agenda completa.</span></div>
+          <div class="vida-texto"><b>Academia</b><span>Grupos por edad y nivel, cuotas y agenda de profesores.</span></div>
         </div>
       </div>
     </div>

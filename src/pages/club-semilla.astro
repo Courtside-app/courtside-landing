@@ -41,21 +41,21 @@ import { OFERTA, pesos } from '../lib/oferta';
       <h1>Los primeros diez clubes <span>de RaketSense.</span></h1>
       <p class="lead">
         Los primeros {OFERTA.cuposFundador} clubes que pagan tienen precio de Fundador mientras sigan, contacto
-        directo con el equipo y voz en lo que viene. A cambio, les pedimos uso real y su opinión sobre qué
-        funciona y qué no.
+        directo con el equipo y participación en lo que se desarrolla. A cambio, pedimos uso real y opinión
+        sobre qué funciona y qué no.
       </p>
       <div class="hero-actions">
         <a href={altaUrl} class="btn btn-primary btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
         <a href="/contacto?motivo=fundador" class="btn btn-lg">Arrancá con tus datos</a>
       </div>
-      <p class="hero-note"><span data-cupos>Lugares contados.</span> Ya trabajamos con el primer club.</p>
+      <p class="hero-note"><span data-cupos>Cupo limitado.</span> Ya trabajamos con el primer Club Fundador.</p>
     </div>
   </header>
 
   <section>
     <div class="wrap">
       <p class="eyebrow aparece">El Club Fundador</p>
-      <h2 class="aparece">Lo usás de verdad. Lo ajustamos con vos.</h2>
+      <h2 class="aparece">Uso real. Ajustes en conjunto.</h2>
       <div class="dos">
         <div class="caja destacada aparece">
           <h3>Qué recibe tu club</h3>
@@ -72,19 +72,18 @@ import { OFERTA, pesos } from '../lib/oferta';
             </tbody>
           </table>
           <ul class="lista">
-            <li>Pagando el año, el alta con tus datos incluida</li>
-            <li>Garantía de {OFERTA.diasDeGarantia} días en el anual: si no te sirve, te devolvemos todo</li>
-            <li>Línea directa con el equipo que lo construye</li>
-            <li>Tu voz en lo próximo que se construye</li>
+            <li>Con el plan anual, alta con tus datos incluida</li>
+            <li>Garantía de {OFERTA.diasDeGarantia} días en el plan anual: si no te sirve, se devuelve todo lo pagado</li>
+            <li>Contacto directo con el equipo de RaketSense</li>
+            <li>Participación en las próximas funciones</li>
           </ul>
         </div>
         <div class="caja aparece t1">
           <h3>Qué te pedimos</h3>
           <ul class="lista">
-            <li>Uso real, todos los días</li>
-            <li>Que nos digas qué anda y qué no</li>
-            <li>Aviso apenas algo falla</li>
-            <li>Contar tu experiencia</li>
+            <li>Uso real del sistema</li>
+            <li>Opinión sobre qué funciona y qué no</li>
+            <li>Aviso inmediato ante una falla</li>
           </ul>
         </div>
       </div>
@@ -94,11 +93,11 @@ import { OFERTA, pesos } from '../lib/oferta';
   <section>
     <div class="wrap">
       <p class="eyebrow aparece">Cómo arrancás</p>
-      <h2 class="aparece">Nadie arranca solo.</h2>
+      <h2 class="aparece">Te acompañamos desde el primer paso.</h2>
       <div class="steps steps-4">
-        <div class="step aparece"><h3>Te registrás o nos escribís</h3><p>Probalo gratis, o te acompañamos a arrancar con lo que ya tenés.</p></div>
-        <div class="step aparece t1"><h3>Tu club, armado</h3><p>Vos con el asistente, o con nosotros al lado.</p></div>
-        <div class="step aparece t2"><h3>{OFERTA.diasDePrueba} días de prueba</h3><p>Todo prendido, sin tarjeta. Te acompañamos.</p></div>
+        <div class="step aparece"><h3>Te registrás o nos escribís</h3><p>Podés probarlo gratis o pedir que te acompañemos con tus datos.</p></div>
+        <div class="step aparece t1"><h3>Tu club cargado</h3><p>Con el asistente, o con nuestro acompañamiento.</p></div>
+        <div class="step aparece t2"><h3>{OFERTA.diasDePrueba} días de prueba</h3><p>Todas las funciones, sin tarjeta.</p></div>
         <div class="step aparece t3"><h3>Pagás y quedás Fundador</h3><p>Tu precio de Fundador, mientras sigas con RaketSense.</p></div>
       </div>
     </div>
@@ -107,12 +106,12 @@ import { OFERTA, pesos } from '../lib/oferta';
   <section>
     <div class="wrap">
       <p class="eyebrow aparece">Lo que responde el Panel</p>
-      <h2 class="aparece">Seis preguntas que hoy contestás a ojo.</h2>
+      <h2 class="aparece">Seis preguntas que responde el Panel.</h2>
       <div class="preguntas">
-        <div class="aparece"><b>¿De dónde viene la plata?</b><span>Turnos, clases y buffet.</span></div>
+        <div class="aparece"><b>¿De dónde vienen los ingresos?</b><span>Turnos, clases y buffet.</span></div>
         <div class="aparece t1"><b>¿Cuándo están vacías las canchas?</b><span>Los horarios que no se venden.</span></div>
-        <div class="aparece t2"><b>¿Ganaste o perdiste este mes?</b><span>Ingresos menos gastos, sin cuentas a mano.</span></div>
-        <div class="aparece"><b>¿Quién dejó de venir?</b><span>Los que hace semanas no reservan.</span></div>
+        <div class="aparece t2"><b>¿Hubo ganancia este mes?</b><span>Ingresos menos gastos.</span></div>
+        <div class="aparece"><b>¿Quién dejó de venir?</b><span>Clientes que hace semanas no reservan.</span></div>
         <div class="aparece t1"><b>¿Cómo crece la academia?</b><span>Alumnos, grupos y clases, mes a mes.</span></div>
         <div class="aparece t2"><b>¿Cómo vienen los cobros?</b><span>Saldos claros, con nombre y monto.</span></div>
       </div>
@@ -121,17 +120,17 @@ import { OFERTA, pesos } from '../lib/oferta';
 
   <section id="contacto" class="llamado">
     <div class="wrap">
-      <p class="eyebrow aparece">Sumate</p>
-      <h2 class="aparece">Quiero ser Club Fundador.</h2>
+      <p class="eyebrow aparece">Participar</p>
+      <h2 class="aparece">Ser Club Fundador.</h2>
       <p class="lead aparece">
-        Contanos de tu club en cinco datos y te escribimos para ver cómo te acompañamos. O
-        arrancá solo ahora: el lugar se confirma cuando pagás.
+        Contanos de tu club con cinco datos y te escribimos. También podés empezar solo: el lugar se
+        confirma con el primer pago.
       </p>
       <div class="hero-actions aparece">
         <a href="/contacto?motivo=fundador" class="btn btn-primary btn-lg">Contanos de tu club</a>
         <a href={altaUrl} class="btn btn-lg" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
       </div>
-      <p class="hero-note aparece"><span data-cupos>Lugares contados.</span> ¿Querés verlo antes? <a href={demoUrl}>Mirá la demo</a>.</p>
+      <p class="hero-note aparece"><span data-cupos>Cupo limitado.</span> <a href={demoUrl}>Mirá la demo</a> antes de decidir.</p>
     </div>
   </section>
 </Base>
