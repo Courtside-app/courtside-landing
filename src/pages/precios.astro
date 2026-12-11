@@ -10,11 +10,11 @@ import { OFERTA, pesos } from '../lib/oferta';
 const preguntas = [
   {
     p: `¿Qué pasa cuando terminan los ${OFERTA.diasDePrueba} días?`,
-    r: 'Si no pagaste, tu club queda en sólo lectura: ves todo, pero no cargás nada nuevo. Tus datos quedan guardados, y cuando pagás sigue todo como estaba.',
+    r: 'Si no pagaste, el club queda en sólo lectura: se ve todo, pero no se carga nada nuevo. Los datos quedan guardados y, al pagar, todo sigue como estaba.',
   },
   {
     p: '¿Cómo se paga?',
-    r: 'Sin tarjeta ni débito automático. Nos escribís por WhatsApp y te pasamos los datos para el pago, mes a mes o el año entero.',
+    r: 'Sin tarjeta ni débito automático. Escribís por WhatsApp y te enviamos los datos para el pago, mensual o anual.',
   },
   {
     p: '¿Cómo funciona la garantía?',
@@ -22,11 +22,11 @@ const preguntas = [
   },
   {
     p: '¿El precio sube?',
-    r: 'Mes a mes, se ajusta por inflación, como cualquier sistema. Pagando el año, queda congelado los 12 meses.',
+    r: 'Mes a mes, se ajusta por inflación. Con el plan anual, queda fijo durante los 12 meses.',
   },
   {
     p: '¿El precio de Club Fundador vence?',
-    r: 'No. Es tu precio mientras sigas con RaketSense, y se ajusta por inflación igual que el de lista.',
+    r: 'No. Rige mientras el club siga en RaketSense y se ajusta por inflación, igual que el de lista.',
   },
   {
     p: '¿Hay límite de canchas, socios o usuarios?',
@@ -34,7 +34,7 @@ const preguntas = [
   },
   {
     p: '¿Y si ya tengo todo en planillas o en otro sistema?',
-    r: 'Pagando el año, te acompañamos a traer todo: clientes, turnos fijos, academia, precios y hasta 12 meses de historial. Mes a mes, consultanos.',
+    r: 'Con el plan anual te acompañamos a traer clientes, turnos fijos, academia, precios y hasta 12 meses de historial. Mes a mes, consultanos.',
   },
 ];
 ---
@@ -92,7 +92,7 @@ const preguntas = [
 
   <Encabezado
     rotulo="Precios"
-    bajada="Reservas, caja, socios, profes, academia, torneos, la App del club y Sensei. Canchas, socios y usuarios sin límite. Menos que dos alquileres de cancha por mes."
+    bajada="Reservas, caja, socios, profes, academia, torneos, App del club y Sensei, sin límite de canchas, socios ni usuarios. Menos que dos alquileres de cancha por mes."
     foto="portada"
     alt="Paletas y pelotas sobre una cancha de pádel azul"
     variante="padel"
@@ -109,15 +109,15 @@ const preguntas = [
           <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.mensual)}</s> <b>{pesos(OFERTA.fundador.mensual)}</b> por mes</p>
           <ul class="lista">
             <li>{OFERTA.diasDePrueba} días gratis para probarlo, sin tarjeta</li>
-            <li>Lo cargás vos con el asistente, en minutos</li>
+            <li>Carga inicial con el asistente, en minutos</li>
             <li>Se ajusta por inflación</li>
-            <li>Dejás cuando quieras</li>
+            <li>Podés dejar de usarlo cuando quieras</li>
             <li>Soporte directo por WhatsApp</li>
           </ul>
           <a href={altaUrl} class="btn btn-primary" data-alta>Probalo gratis {OFERTA.diasDePrueba} días</a>
         </div>
         <div class="price-card anual">
-          <span class="marca">Conviene</span>
+          <span class="marca">Recomendado</span>
           <h2>Pagando el año</h2>
           <p class="monto"><b>{pesos(OFERTA.lista.anual)}</b> por año</p>
           <p class="fundador">Clubes Fundadores: <s class="antes">{pesos(OFERTA.lista.anual)}</s> <b>{pesos(OFERTA.fundador.anual)}</b> por año</p>
@@ -131,12 +131,12 @@ const preguntas = [
         </div>
       </div>
       <div class="incluye aparece">
-        <h3>Los dos incluyen</h3>
-        <p>Reservas, caja, socios, canchas, profesores, academia, torneos, la App del club, el Panel y Sensei. Sin límite de canchas, socios ni usuarios.</p>
+        <h3>Ambos planes incluyen</h3>
+        <p>Reservas, caja, socios, canchas, profesores, academia, torneos, App del club, Panel y Sensei. Sin límite de canchas, socios ni usuarios.</p>
       </div>
       <a href="/club-semilla" class="fundadores-banda aparece">
-        <span><b>Clubes Fundadores.</b> Los primeros {OFERTA.cuposFundador} clubes que pagan tienen precio propio mientras sigan. <span data-cupos>Lugares contados.</span></span>
-        <span class="ir-a">Conocé los beneficios →</span>
+        <span><b>Clubes Fundadores.</b> Precio propio para los primeros {OFERTA.cuposFundador} clubes que pagan, mientras sigan en RaketSense. <span data-cupos>Cupo limitado.</span></span>
+        <span class="ir-a">Ver beneficios →</span>
       </a>
     </div>
   </section>
@@ -148,17 +148,17 @@ const preguntas = [
         <p class="eyebrow aparece">Alta con tus datos</p>
         <h2 class="aparece">Arrancá con tus datos.</h2>
         <p class="lead aparece">
-          ¿Tu club ya funciona con planillas, otro sistema o un cuaderno? Te acompañamos a traer lo
-          que tengas y en menos de 30 días entrás con tu club armado.
+          Si tu club trabaja con planillas, otro sistema o un cuaderno, te acompañamos a traer esa
+          información. En menos de 30 días tu club queda cargado.
         </p>
         <div class="steps aparece">
-          <div class="step"><h3>Nos contás cómo trabajás</h3><p>Con Excel, Google, un cuaderno o el sistema que uses hoy.</p></div>
-          <div class="step"><h3>Te acompañamos en la carga</h3><p>Ordenamos los datos con vos y te consultamos lo que no se entienda.</p></div>
-          <div class="step"><h3>Entrás y ves tu club</h3><p>Con tu historia adentro, el Panel arranca comparando desde el primer día.</p></div>
+          <div class="step"><h3>Nos contás cómo trabajás</h3><p>Excel, Google, un cuaderno u otro sistema.</p></div>
+          <div class="step"><h3>Te acompañamos en la carga</h3><p>Ordenamos los datos juntos y consultamos lo que no esté claro.</p></div>
+          <div class="step"><h3>Entrás y ves tu club</h3><p>Con tu historial cargado, el Panel compara períodos desde el primer día.</p></div>
         </div>
       </div>
       <div class="caja-datos aparece t1">
-        <h3>Qué te ayudamos a traer</h3>
+        <h3>Qué incluye la carga</h3>
         <ul class="lista">
           <li>Clientes y socios, con su categoría</li>
           <li>Turnos fijos</li>

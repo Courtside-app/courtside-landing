@@ -46,22 +46,22 @@ const motivos = [
         <p class="eyebrow">Contacto</p>
         <h1>Contanos <span>de tu club.</span></h1>
         <p class="lead">
-          Con cinco datos alcanza. Te escribimos para ver cómo te acompañamos a arrancar.
+          Con cinco datos alcanza. Te escribimos para ver cómo acompañarte.
         </p>
         <ul class="lista">
           <li>Sin compromiso y sin tarjeta</li>
-          <li>Hablás con el equipo que lo construye</li>
+          <li>Te atiende el equipo de RaketSense</li>
           <li>Si no es para tu club, te lo decimos</li>
         </ul>
         <div class="otros">
           <a href={helloHref} class="otro"><b>WhatsApp</b><span>Escribinos directo</span></a>
           <a href={`mailto:${contactEmail}`} class="otro"><b>Mail</b><span>{contactEmail}</span></a>
-          <a href={altaUrl} class="otro" data-alta><b>Probalo solo</b><span>{OFERTA.diasDePrueba} días gratis, sin tarjeta</span></a>
+          <a href={altaUrl} class="otro" data-alta><b>Probar gratis</b><span>{OFERTA.diasDePrueba} días, sin tarjeta</span></a>
           <a href={demoUrl} class="otro"><b>Demo</b><span>Un club de ejemplo, sin registrarte</span></a>
         </div>
       </div>
       <form id="form-contacto" data-whatsapp={contactWhatsApp} data-mail={contactEmail}>
-        <label class="ancho">Quiero
+        <label class="ancho">Motivo
           <select name="motivo">
             {motivos.map((m) => <option value={m.valor} data-mensaje={m.mensaje}>{m.texto}</option>)}
           </select>
@@ -69,7 +69,7 @@ const motivos = [
         <label>Tu nombre<input name="nombre" autocomplete="name" required /></label>
         <label>Tu club<input name="club" autocomplete="organization" required /></label>
         <label>Ciudad<input name="ciudad" autocomplete="address-level2" /></label>
-        <label>Canchas<input name="canchas" type="number" min="1" max="60" inputmode="numeric" /></label>
+        <label>Cantidad de canchas<input name="canchas" type="number" min="1" max="60" inputmode="numeric" /></label>
         <label>Deporte
           <select name="deporte">
             <option>Tenis</option>
@@ -77,16 +77,16 @@ const motivos = [
             <option>Tenis y pádel</option>
           </select>
         </label>
-        <label>¿Dónde tenés tus datos hoy?
+        <label>Dónde están tus datos hoy
           <select name="datos">
             <option>Planillas (Excel o Google)</option>
             <option>Otro sistema de reservas</option>
             <option>Cuaderno o WhatsApp</option>
-            <option>Arranco de cero</option>
+            <option>Empiezo de cero</option>
           </select>
         </label>
         <button type="submit" class="btn btn-primary btn-lg ancho">Enviar por WhatsApp</button>
-        <small class="ancho">Se abre WhatsApp con el mensaje armado; lo mandás vos. No guardamos nada en esta página.</small>
+        <small class="ancho">Se abre WhatsApp con el mensaje listo y lo enviás vos. Esta página no guarda datos.</small>
       </form>
     </div>
   </section>
