@@ -9,7 +9,7 @@ import Llamado from '../components/Llamado.astro';
 
 <Base
   title="Nosotros — RaketSense"
-  description="RaketSense nace adentro de un club: lo dirige un profesor y licenciado en gestión con más de quince años al frente de una academia de tenis, hoy ingeniero en inteligencia artificial."
+  description="RaketSense nace de una vida entera en el deporte: jugando, enseñando y gestionando clubes sociales y privados. Hecho por gente de club, para clubes de tenis y pádel."
 >
   <style>
     .quienes { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
@@ -18,6 +18,9 @@ import Llamado from '../components/Llamado.astro';
     .cara-club :global(.foto) { object-position: 20% center; }
     .cara-ia :global(.foto) { object-position: 12% 20%; }
     .quienes .lead + .lead { margin-top: 1rem; }
+    .porque { max-width: 46rem; }
+    .porque .lead + .lead { margin-top: 1rem; }
+    .porque + .grid-3 { margin-top: 2rem; }
     .hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 7px; overflow: hidden; margin-top: 1.5rem; }
     .hito { background: var(--bg); padding: 0.85rem 1rem; }
     .hito b { display: block; font-size: 1.3rem; letter-spacing: -0.03em; }
@@ -28,7 +31,7 @@ import Llamado from '../components/Llamado.astro';
 
   <Encabezado
     rotulo="Nosotros"
-    bajada="RaketSense se diseñó desde el mostrador de un club. Lo hacemos para clubes que conocemos por dentro."
+    bajada="RaketSense nace de una vida entera en el deporte: jugando, enseñando y gestionando clubes sociales y privados. Lo hacemos para clubes que conocemos por dentro."
     foto="academia"
     alt="Una mano saca una pelota del canasto de la clase"
   >
@@ -54,8 +57,8 @@ import Llamado from '../components/Llamado.astro';
           inteligencia artificial.
         </p>
         <p class="lead aparece">
-          Por eso cada pantalla parte de lo que pasa en el mostrador, y la inteligencia trabaja
-          sobre los datos del club.
+          Por eso cada pantalla parte del día a día del club, y la inteligencia trabaja sobre sus
+          datos.
         </p>
         <div class="hitos aparece">
           <div class="hito"><b>+15 años</b><span>dirigiendo una academia de tenis</span></div>
@@ -68,10 +71,40 @@ import Llamado from '../components/Llamado.astro';
 
   <section>
     <div class="wrap">
+      <p class="eyebrow aparece">Por qué lo hacemos</p>
+      <h2 class="aparece">Para que la tecnología juegue a favor de los clubes.</h2>
+      <div class="porque">
+        <p class="lead aparece">
+          Un club de raqueta es mucho más que reservas y clientes. Como toda organización, integra
+          procesos que dependen unos de otros: la caja, las canchas y su mantenimiento, la academia,
+          los profesores y las competencias. Entender, leer y optimizar esos procesos es lo que marca
+          la diferencia. Hoy los avances tecnológicos permiten, por primera vez, plataformas
+          específicas para este tipo de organizaciones.
+        </p>
+        <p class="lead aparece">
+          Nuestra misión es llevar a cada club, social o privado, lo mejor de las nuevas
+          tecnologías: una lectura completa de cómo funciona, que fortalezca su rentabilidad y lo
+          haga sostenible en el tiempo. Un club bien gestionado crece, y con él crece el deporte.
+        </p>
+        <p class="lead aparece">
+          No lo hacemos sólo para lanzar un producto. Queremos que parte de lo que logremos vuelva
+          al tenis y al pádel.
+        </p>
+      </div>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">La formación</span><h3>Academias que forman jugadores</h3><p>Grupos, profes y alumnos ordenados, para que el club dedique su tiempo a enseñar y a acompañar a cada chico.</p></div>
+        <div class="cell"><span class="tag">El club</span><h3>Clubes que se sostienen</h3><p>Saber qué deja cada cancha, cada horario y cada actividad es lo que permite cuidar el club e invertir en él.</p></div>
+        <div class="cell"><span class="tag">El deporte</span><h3>Devolver al deporte</h3><p>Queremos impulsar campañas para la formación de jóvenes jugadores y para recuperar espacios sociales donde se juega.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <p class="eyebrow aparece">Cómo trabajamos</p>
       <h2 class="aparece">Cómo trabajamos.</h2>
       <div class="grid-3 aparece">
-        <div class="cell"><span class="tag">El mostrador</span><h3>Sin cambiar cómo trabaja tu gente</h3><p>El cliente sigue reservando como siempre: por WhatsApp, en el mostrador o con la App del club. Lo que se carga alimenta todo lo demás.</p></div>
+        <div class="cell"><span class="tag">El día a día</span><h3>Sin cambiar cómo trabaja tu gente</h3><p>El cliente sigue reservando como siempre: por WhatsApp, en persona o con la App del club. Lo que se carga alimenta todo lo demás.</p></div>
         <div class="cell"><span class="tag">La respuesta</span><h3>Primero la conclusión, después el dato</h3><p>Cada pantalla abre con una frase que dice cómo viene el club. Los números van debajo.</p></div>
         <div class="cell"><span class="tag">Atención directa</span><h3>Hablás con el equipo de RaketSense</h3><p>Soporte por WhatsApp del equipo que desarrolla el sistema. Lo que piden los clubes define lo que se desarrolla.</p></div>
       </div>
