@@ -7,10 +7,12 @@ export const OFERTA = {
   cuposFundador: 10,
   /** Días de garantía del plan anual: si no sirve, se devuelve todo. */
   diasDeGarantia: 30,
-  /** Mes a mes se ajusta por inflación; el anual son 12 meses sin descuento, con precio congelado (9-dic-2026). */
-  lista: { mensual: 75_000, anual: 900_000 },
-  /** Los primeros clubes que pagan, mientras sigan. */
-  fundador: { mensual: 50_000, anual: 600_000 },
+  /** Mes a mes se ajusta por inflación. Pagando el año (10-dic-2026): pagás 10 meses y usás 12, con precio congelado. */
+  lista: { mensual: 75_000, anual: 750_000 },
+  /** Los primeros clubes que pagan, mientras sigan. El anual es la mitad del anual de lista. */
+  fundador: { mensual: 50_000, anual: 375_000 },
+  /** Meses que se pagan pagando el año (se usan 12). */
+  mesesQueSePaganEnElAnual: 10,
 } as const;
 
 /** «$ 75.000», como `plataEnPesos()` del panel. */

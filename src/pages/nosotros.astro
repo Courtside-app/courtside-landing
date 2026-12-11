@@ -18,6 +18,9 @@ import Llamado from '../components/Llamado.astro';
     .cara-club :global(.foto) { object-position: 20% center; }
     .cara-ia :global(.foto) { object-position: 12% 20%; }
     .quienes .lead + .lead { margin-top: 1rem; }
+    .porque { max-width: 46rem; }
+    .porque .lead + .lead { margin-top: 1rem; }
+    .porque + .grid-3 { margin-top: 2rem; }
     .hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 7px; overflow: hidden; margin-top: 1.5rem; }
     .hito { background: var(--bg); padding: 0.85rem 1rem; }
     .hito b { display: block; font-size: 1.3rem; letter-spacing: -0.03em; }
@@ -62,6 +65,34 @@ import Llamado from '../components/Llamado.astro';
           <div class="hito"><b>Gestión</b><span>licenciatura y experiencia en clubes</span></div>
           <div class="hito"><b>IA</b><span>ingeniería aplicada a los datos del club</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow aparece">Por qué lo hacemos</p>
+      <h2 class="aparece">Para que el tenis y el pádel crezcan.</h2>
+      <div class="porque">
+        <p class="lead aparece">
+          Un club de raqueta es mucho más que reservas y clientes. Hay academias que forman chicos,
+          chicos que empiezan a competir y familias que, más que nada, necesitan acompañamiento.
+        </p>
+        <p class="lead aparece">
+          La mayoría de los clubes y complejos no tiene los recursos de una gran empresa para
+          gestionarse. RaketSense busca que cada club, social o privado, entienda cómo viene, sea
+          rentable y pueda sostenerse en el tiempo. Un club bien gestionado crece, y con él crece
+          el deporte.
+        </p>
+        <p class="lead aparece">
+          No lo hacemos sólo para lanzar un producto. Queremos que parte de lo que logremos vuelva
+          al tenis y al pádel.
+        </p>
+      </div>
+      <div class="grid-3 aparece">
+        <div class="cell"><span class="tag">La formación</span><h3>Academias que forman jugadores</h3><p>Grupos, profes y alumnos ordenados, para que el club dedique su tiempo a enseñar y a acompañar a cada chico.</p></div>
+        <div class="cell"><span class="tag">El club</span><h3>Clubes que se sostienen</h3><p>Saber qué deja cada cancha, cada horario y cada actividad es lo que permite cuidar el club e invertir en él.</p></div>
+        <div class="cell"><span class="tag">El deporte</span><h3>Devolver al deporte</h3><p>Queremos impulsar campañas para la formación de jóvenes jugadores y para recuperar espacios sociales donde se juega.</p></div>
       </div>
     </div>
   </section>
